@@ -1,0 +1,138 @@
+"use client";
+
+import React, { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { 
+  CheckCircle2, 
+  Printer, 
+  MessageSquare, 
+  MapPin, 
+  Phone, 
+  Calendar, 
+  ShieldCheck, 
+  Plane, 
+  Zap,
+  ArrowRight,
+  Loader2
+} from "lucide-react";
+import { HOTEL_INFO } from "@/lib/data/hotel-data";
+import { getWhatsAppLink } from "@/lib/utils";
+
+function BookingConfirmationContent() {
+  const searchParams = useSearchParams();
+  const reference = searchParams.get("ref") || "IAV-2026-CONFIRMED";
+
+  const handlePrint = () => {
+    if (typeof window !== "undefined") {
+      window.print();
+    }
+  };
+
+  return (
+    <div className="pt-24 pb-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      {/* Success Badge */}
+      <div className="text-center space-y-3">
+        <div className="w-20 h-20 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto shadow-glow">
+          <CheckCircle2 className="w-10 h-10" />
+        </div>
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+          Reservation Confirmed!
+        </h1>
+        <p className="text-stone-300 text-sm">
+          Thank you for choosing Ikeja Airport View Hotel &amp; Suites. We look forward to hosting you in Lagos.
+        </p>
+      </div>
+
+      {/* Voucher Box */}
+      <div className="bg-navy-900/80 border border-brand-500/30 rounded-3xl p-6 sm:p-8 shadow-luxury-dark space-y-6">
+        {/* Reference Banner */}
+        <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-navy-950 border border-white/10">
+          <div>
+            <div className="text-[11px] text-stone-400 uppercase tracking-wider">
+              Booking Reference
+            </div>
+            <div className="font-serif text-2xl font-bold text-brand-400">
+              {reference}
+            </div>
+          </div>
+          <div className="flex items-center gap-1 text-xs text-emerald-400 bg-emerald-950/60 px-3 py-1.5 rounded-full border border-emerald-500/20 font-medium">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>Guaranteed Direct Reservation</span>
+          </div>
+        </div>
+
+        {/* Essential Stay Notice */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-stone-300 border-b border-white/10 pb-6">
+          <div className="space-y-1">
+            <div className="text-stone-400 font-medium">Hotel Location</div>
+            <div className="text-white font-semibold">{HOTEL_INFO.address}</div>
+            <div className="text-brand-400">3 Mins to MMIA Terminals</div>
+          </div>
+
+          <div className="space-y-1 sm:text-right">
+            <div className="text-stone-400 font-medium">Front Desk Hotline</div>
+            <div className="text-white font-semibold">{HOTEL_INFO.phone}</div>
+            <div className="text-emerald-400">24/7 Concierge &amp; Chauffeur</div>
+          </div>
+        </div>
+
+        {/* Airport Shuttle Information */}
+        <div className="p-4 rounded-2xl bg-brand-500/10 border border-brand-500/20 space-y-2 text-xs">
+          <div className="flex items-center gap-2 text-brand-300 font-bold">
+            <Plane className="w-4 h-4 text-brand-400" />
+            <span>Airport Chauffeur Coordination</span>
+          </div>
+          <p className="text-stone-300 leading-relaxed">
+            If you provided your flight number, our dedicated chauffeur will monitor your arrival and wait at the arrivals hall with a name sign. You can also message our transport desk on WhatsApp when landing.
+          </p>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <button
+            onClick={handlePrint}
+            className="flex items-center justify-center gap-2 bg-navy-800 hover:bg-navy-700 text-stone-200 border border-white/10 font-semibold py-3 px-4 rounded-xl text-xs transition-colors"
+          >
+            <Printer className="w-4 h-4 text-brand-400" />
+            <span>Print Booking Voucher</span>
+          </button>
+
+          <a
+            href={getWhatsAppLink(`Hello Ikeja Airport View, here is my booking reference: ${reference}. Please confirm chauffeur transport.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-xl text-xs transition-colors"
+          >
+            <MessageSquare className="w-4 h-4" />
+            <span>Send Voucher to WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Back to Home CTA */}
+      <div className="text-center pt-2">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-400 hover:text-brand-300 transition-colors"
+        >
+          <span>Return to Homepage</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export default function BookingConfirmationPage() {
+  return (
+    <Suspense fallback={
+      <div className="pt-32 pb-20 text-center text-stone-400">
+        <Loader2 className="w-8 h-8 animate-spin mx-auto text-brand-400 mb-2" />
+        <p>Loading confirmation voucher...</p>
+      </div>
+    }>
+      <BookingConfirmationContent />
+    </Suspense>
+  );
+}

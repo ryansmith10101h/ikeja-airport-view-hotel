@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Users, Maximize2, Bed, Plane, ArrowRight, ShieldCheck } from "lucide-react";
+import { Users, Maximize2, Bed, Plane, ArrowRight, Building2 } from "lucide-react";
 import { Room } from "@/lib/types";
 import { formatNaira, formatUSD } from "@/lib/utils";
 
@@ -12,9 +12,9 @@ interface RoomCardProps {
 
 export default function RoomCard({ room, priority = false }: RoomCardProps) {
   return (
-    <div className="group bg-navy-900/60 rounded-2xl overflow-hidden border border-white/10 hover:border-brand-500/40 transition-all duration-300 shadow-luxury-dark hover:shadow-glow flex flex-col h-full">
+    <div className="group bg-[#12161f]/80 rounded-2xl overflow-hidden border border-white/10 hover:border-[#C5A880]/50 transition-all duration-300 shadow-xl flex flex-col h-full">
       {/* Image Container */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-navy-950">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#0e121a]">
         <Image
           src={room.featuredImage}
           alt={room.name}
@@ -23,38 +23,38 @@ export default function RoomCard({ room, priority = false }: RoomCardProps) {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0e121a]/95 via-[#0e121a]/25 to-transparent" />
 
         {/* Top Badges */}
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
           {room.airportView ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-950/90 backdrop-blur-md border border-brand-400/40 text-xs font-semibold text-brand-300 shadow-md">
-              <Plane className="w-3.5 h-3.5 text-brand-400" />
-              <span>Runway View</span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0e121a]/90 backdrop-blur-md border border-[#C5A880]/40 text-xs font-semibold text-[#d4bc96]">
+              <Plane className="w-3.5 h-3.5 text-[#C5A880]" />
+              <span>Airport View</span>
             </span>
           ) : (
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-navy-950/80 backdrop-blur-md border border-white/10 text-xs font-medium text-stone-300">
-              {room.category}
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#0e121a]/80 backdrop-blur-md border border-white/10 text-xs font-medium text-stone-300">
+              {room.name}
             </span>
           )}
 
           {room.isFeatured && (
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-500 text-navy-950 text-xs font-bold shadow-glow">
-              Popular
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#C5A880] text-[#12161f] text-xs font-bold shadow-sm">
+              Popular Choice
             </span>
           )}
         </div>
 
-        {/* Bottom Image Overlay Details */}
+        {/* Bottom Specs */}
         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-stone-300">
-          <div className="flex items-center gap-3 bg-navy-950/80 backdrop-blur-md px-3 py-1 rounded-lg border border-white/10">
+          <div className="flex items-center gap-3 bg-[#0e121a]/85 backdrop-blur-md px-3 py-1 rounded-lg border border-white/10">
             <span className="flex items-center gap-1">
-              <Users className="w-3.5 h-3.5 text-brand-400" />
+              <Users className="w-3.5 h-3.5 text-[#C5A880]" />
               <span>{room.capacity.adults} Guests</span>
             </span>
             <span className="w-1 h-1 rounded-full bg-stone-500" />
             <span className="flex items-center gap-1">
-              <Maximize2 className="w-3.5 h-3.5 text-brand-400" />
+              <Maximize2 className="w-3.5 h-3.5 text-[#C5A880]" />
               <span>{room.sizeSqM} m²</span>
             </span>
           </div>
@@ -64,27 +64,27 @@ export default function RoomCard({ room, priority = false }: RoomCardProps) {
       {/* Content Body */}
       <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between space-y-4">
         <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs text-brand-400 font-medium">
+          <div className="flex items-center gap-2 text-xs text-[#C5A880] font-medium">
             <Bed className="w-3.5 h-3.5" />
             <span>{room.bedType}</span>
           </div>
 
-          <h3 className="font-serif text-xl font-bold text-white group-hover:text-brand-300 transition-colors">
+          <h3 className="font-serif text-xl font-bold text-white group-hover:text-[#d4bc96] transition-colors">
             <Link href={`/rooms/${room.slug}`}>
               {room.name}
             </Link>
           </h3>
 
-          <p className="text-xs sm:text-sm text-stone-400 line-clamp-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-stone-300 line-clamp-2 leading-relaxed">
             {room.tagline || room.description}
           </p>
 
-          {/* Key Amenities Preview */}
+          {/* Key Inclusions Preview */}
           <div className="pt-2 flex flex-wrap gap-1.5">
-            {room.features.slice(0, 3).map((feature, idx) => (
+            {room.features.map((feature, idx) => (
               <span 
                 key={idx} 
-                className="text-[11px] px-2.5 py-0.5 rounded-md bg-white/5 border border-white/5 text-stone-300"
+                className="text-[11px] px-2.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-stone-300"
               >
                 {feature}
               </span>
@@ -92,12 +92,12 @@ export default function RoomCard({ room, priority = false }: RoomCardProps) {
           </div>
         </div>
 
-        {/* Pricing & CTA */}
+        {/* Pricing & Actions */}
         <div className="pt-4 border-t border-white/10 flex items-end justify-between gap-3">
           <div>
-            <div className="text-[11px] text-stone-400">Starting from</div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-xl sm:text-2xl font-bold text-brand-400 font-serif">
+            <div className="text-[11px] text-stone-400">Rate per night</div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-xl sm:text-2xl font-bold text-[#d4bc96] font-serif">
                 {formatNaira(room.pricePerNight)}
               </span>
               <span className="text-xs text-stone-400">/ night</span>
@@ -108,7 +108,7 @@ export default function RoomCard({ room, priority = false }: RoomCardProps) {
               </div>
             )}
             <div className="text-[10px] text-stone-400">
-              Approx. {formatUSD(room.priceUsd)} USD
+              ~{formatUSD(room.priceUsd)} USD
             </div>
           </div>
 
@@ -121,7 +121,7 @@ export default function RoomCard({ room, priority = false }: RoomCardProps) {
             </Link>
             <Link
               href={`/book?roomId=${room.id}`}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-navy-950 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 shadow-glow transition-all flex items-center gap-1 hover:scale-105"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-[#12161f] bg-gradient-to-r from-[#C5A880] to-[#b39164] hover:from-[#d4bc96] hover:to-[#c5a880] shadow-md transition-all flex items-center gap-1 hover:scale-105"
             >
               <span>Book</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -51,7 +51,7 @@ export function calculateNights(checkIn: string, checkOut: string): number {
 /**
  * Generate pre-filled WhatsApp reservation link
  */
-export function getWhatsAppLink(message: string, phone: string = "2348023456789"): string {
+export function getWhatsAppLink(message: string, phone: string = "2349160010007"): string {
   const encodedMessage = encodeURIComponent(message);
   return `https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${encodedMessage}`;
 }

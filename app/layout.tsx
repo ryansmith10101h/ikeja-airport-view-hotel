@@ -21,48 +21,48 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ikejaairportview.com"),
   title: {
-    default: "Ikeja Airport View Hotel & Suites | Luxury Hotel 3 Mins from Lagos MMIA",
-    template: "%s | Ikeja Airport View Hotel & Suites",
+    default: "Ikeja Airport View Apartment Hotel | Comfortable Stay in Ikeja, Lagos",
+    template: "%s | Ikeja Airport View Apartment Hotel",
   },
   description:
-    "Luxury hotel & transit suites located 3 minutes from Murtala Muhammed Airport (MMIA/MMA2) in Ikeja, Lagos. Soundproof rooms, 24/7 uninterrupted power, complimentary chauffeur airport shuttle, and rooftop runway dining.",
+    "Comfortable accommodation with the convenience of Ikeja and airport access. Located at 6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos. Serviced apartments, 24/7 power, high-speed WiFi, and dining.",
   keywords: [
-    "Ikeja Airport View",
-    "Hotels near MMIA Lagos",
-    "Transit hotel Lagos airport",
-    "Hotels in Ikeja GRA",
-    "Lagos airport luxury hotel",
-    "Soundproof hotel rooms Lagos",
-    "Hotel with 24/7 power Ikeja",
-    "MMA2 domestic airport hotel",
-    "Airport chauffeur shuttle Lagos",
-    "Rooftop restaurant Ikeja airport",
+    "Ikeja Airport View Apartment Hotel",
+    "Hotels in Ikeja Lagos",
+    "Serviced apartments Ikeja",
+    "Hotels near Lagos Airport",
+    "Hotels off Medical Road Ikeja",
+    "Accommodation near MMIA Lagos",
+    "Short let apartment Ikeja",
+    "Ikeja budget luxury hotel",
+    "24/7 power hotel Lagos",
+    "Transit hotel Ikeja",
   ],
-  authors: [{ name: "Ikeja Airport View Hospitality Ltd" }],
-  creator: "Ikeja Airport View",
-  publisher: "Ikeja Airport View",
+  authors: [{ name: "Ikeja Airport View Apartment Hotel Ltd" }],
+  creator: "Ikeja Airport View Apartment Hotel",
+  publisher: "Ikeja Airport View Apartment Hotel",
   openGraph: {
     type: "website",
     locale: "en_NG",
     url: "https://ikejaairportview.com",
-    title: "Ikeja Airport View Hotel & Suites | 3 Mins from Lagos Airport",
+    title: "Ikeja Airport View Apartment Hotel | Ikeja, Lagos",
     description:
-      "Soundproof luxury rooms, 24/7 uninterrupted power, complimentary airport shuttle, and panoramic runway dining in Ikeja, Lagos.",
-    siteName: "Ikeja Airport View Hotel & Suites",
+      "Comfortable accommodation with the convenience of Ikeja and airport access. 24/7 power, serviced apartments, and warm Nigerian hospitality.",
+    siteName: "Ikeja Airport View Apartment Hotel",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+        url: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80",
         width: 1200,
         height: 630,
-        alt: "Ikeja Airport View Hotel & Suites Lagos",
+        alt: "Ikeja Airport View Apartment Hotel Lagos",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ikeja Airport View Hotel & Suites | Lagos Airport Hotel",
-    description: "Luxury transit suites & 24/7 power 3 minutes from Lagos MMIA Airport.",
-    images: ["https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80"],
+    title: "Ikeja Airport View Apartment Hotel | Lagos, Nigeria",
+    description: "Comfortable accommodation with the convenience of Ikeja and airport access.",
+    images: ["https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80"],
   },
   alternates: {
     canonical: "https://ikejaairportview.com",
@@ -78,19 +78,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Schema.org Structured Data for LocalBusiness & Hotel
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Hotel",
     name: HOTEL_INFO.name,
-    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80",
     description: HOTEL_INFO.description,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Plot 12, Airport Commercial Zone, Along Airport Road",
-      addressLocality: "Ikeja GRA",
+      streetAddress: "6 Olaide Tomori Street, Off Medical Road",
+      addressLocality: "Ikeja",
       addressRegion: "Lagos State",
-      postalCode: "100001",
+      postalCode: "101233",
       addressCountry: "NG",
     },
     geo: {
@@ -100,15 +99,15 @@ export default function RootLayout({
     },
     url: "https://ikejaairportview.com",
     telephone: HOTEL_INFO.phone,
-    priceRange: "₦65,000 - ₦240,000",
+    priceRange: "₦55,000 - ₦140,000",
     checkinTime: "14:00",
     checkoutTime: "12:00",
     amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Free Airport Shuttle", value: true },
       { "@type": "LocationFeatureSpecification", name: "24/7 Uninterrupted Power", value: true },
-      { "@type": "LocationFeatureSpecification", name: "High Speed WiFi", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Soundproof Acoustic Glass", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Rooftop Restaurant", value: true },
+      { "@type": "LocationFeatureSpecification", name: "High Speed Fibre WiFi", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Air Conditioning", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Serviced Apartments with Kitchenette", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Airport Proximity", value: true },
     ],
   };
 
@@ -120,7 +119,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans antialiased min-h-screen flex flex-col bg-navy-950 text-stone-100">
+      <body className="font-sans antialiased min-h-screen flex flex-col bg-[#0b0e14] text-stone-100">
         <Navbar />
         <main className="flex-grow pb-16 lg:pb-0">{children}</main>
         <Footer />

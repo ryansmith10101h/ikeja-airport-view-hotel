@@ -16,7 +16,8 @@ import {
   MessageSquare, 
   ArrowLeft,
   Calendar,
-  Sparkles
+  Sparkles,
+  Building2
 } from "lucide-react";
 import { ROOMS_DATA, HOTEL_INFO } from "@/lib/data/hotel-data";
 import { formatNaira, formatUSD, getWhatsAppLink } from "@/lib/utils";
@@ -39,10 +40,10 @@ export async function generateMetadata({ params }: RoomDetailPageProps): Promise
   if (!room) return { title: "Room Not Found" };
 
   return {
-    title: `${room.name} | Ikeja Airport View Hotel Lagos`,
+    title: `${room.name} | Ikeja Airport View Apartment Hotel`,
     description: room.description,
     openGraph: {
-      title: `${room.name} | Ikeja Airport View`,
+      title: `${room.name} | Ikeja Airport View Apartment Hotel`,
       description: room.tagline,
       images: [{ url: room.featuredImage }],
     },
@@ -59,33 +60,32 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
 
   return (
     <div className="pt-24 pb-20 space-y-12">
-      {/* Top Breadcrumb */}
+      {/* Top Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link
           href="/rooms"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-stone-400 hover:text-brand-400 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-stone-400 hover:text-[#C5A880] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to All Rooms &amp; Suites</span>
+          <span>Back to All Rooms &amp; Apartments</span>
         </Link>
       </div>
 
-      {/* Main Room Overview */}
+      {/* Main Room Detail Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Left Column: Gallery & Details */}
+          {/* Left: Gallery & Content */}
           <div className="lg:col-span-8 space-y-8">
-            {/* Header Title */}
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
                 {room.airportView && (
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 text-xs font-semibold">
-                    <Plane className="w-3.5 h-3.5 text-brand-400" />
-                    <span>Runway &amp; Airport View</span>
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#C5A880]/15 border border-[#C5A880]/30 text-[#d4bc96] text-xs font-semibold">
+                    <Plane className="w-3.5 h-3.5 text-[#C5A880]" />
+                    <span>Airport View</span>
                   </span>
                 )}
-                <span className="px-3 py-1 rounded-full bg-navy-900 border border-white/10 text-stone-300 text-xs font-medium">
-                  {room.category} Class
+                <span className="px-3 py-1 rounded-full bg-[#12161f] border border-white/10 text-stone-300 text-xs font-medium">
+                  {room.name}
                 </span>
               </div>
 
@@ -98,9 +98,9 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
               </p>
             </div>
 
-            {/* Photo Gallery Grid */}
+            {/* Gallery Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="sm:col-span-2 relative aspect-[16/9] rounded-2xl overflow-hidden bg-navy-950 border border-white/10">
+              <div className="sm:col-span-2 relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#0e121a] border border-white/10 shadow-lg">
                 <Image
                   src={room.featuredImage}
                   alt={room.name}
@@ -111,10 +111,10 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
                 />
               </div>
               {room.images.slice(1, 3).map((img, i) => (
-                <div key={i} className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-navy-950 border border-white/10">
+                <div key={i} className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#0e121a] border border-white/10">
                   <Image
                     src={img}
-                    alt={`${room.name} view ${i + 2}`}
+                    alt={`${room.name} photo ${i + 2}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 400px"
                     className="object-cover hover:scale-105 transition-transform duration-500"
@@ -123,19 +123,19 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
               ))}
             </div>
 
-            {/* Key Specifications Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl bg-navy-900/60 border border-white/10">
+            {/* Room Key Specs */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl bg-[#12161f]/80 border border-white/10">
               <div className="space-y-1">
                 <div className="text-xs text-stone-400 flex items-center gap-1.5">
-                  <Maximize2 className="w-3.5 h-3.5 text-brand-400" />
+                  <Maximize2 className="w-3.5 h-3.5 text-[#C5A880]" />
                   <span>Room Size</span>
                 </div>
-                <div className="text-sm font-bold text-white">{room.sizeSqM} m² / {Math.round(room.sizeSqM * 10.76)} sq ft</div>
+                <div className="text-sm font-bold text-white">{room.sizeSqM} m²</div>
               </div>
 
               <div className="space-y-1">
                 <div className="text-xs text-stone-400 flex items-center gap-1.5">
-                  <Bed className="w-3.5 h-3.5 text-brand-400" />
+                  <Bed className="w-3.5 h-3.5 text-[#C5A880]" />
                   <span>Bedding</span>
                 </div>
                 <div className="text-sm font-bold text-white">{room.bedType}</div>
@@ -143,40 +143,40 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
 
               <div className="space-y-1">
                 <div className="text-xs text-stone-400 flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5 text-brand-400" />
-                  <span>Occupancy</span>
+                  <Users className="w-3.5 h-3.5 text-[#C5A880]" />
+                  <span>Capacity</span>
                 </div>
-                <div className="text-sm font-bold text-white">Up to {room.capacity.adults} Adults</div>
+                <div className="text-sm font-bold text-white">Up to {room.capacity.adults} Guests</div>
               </div>
 
               <div className="space-y-1">
                 <div className="text-xs text-stone-400 flex items-center gap-1.5">
-                  <Plane className="w-3.5 h-3.5 text-brand-400" />
-                  <span>Airport Shuttle</span>
+                  <Zap className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Electricity</span>
                 </div>
-                <div className="text-sm font-bold text-emerald-400">Complimentary</div>
+                <div className="text-sm font-bold text-emerald-400">24/7 Power</div>
               </div>
             </div>
 
-            {/* Full Room Description */}
+            {/* Room Description */}
             <div className="space-y-4">
               <h2 className="font-serif text-2xl font-bold text-white">
-                Room Overview &amp; Experience
+                About this Accommodation
               </h2>
               <p className="text-stone-300 text-sm leading-relaxed whitespace-pre-line">
                 {room.description}
               </p>
             </div>
 
-            {/* Full Amenities Checklist */}
+            {/* Amenities Checklist */}
             <div className="space-y-4 pt-4 border-t border-white/10">
               <h2 className="font-serif text-2xl font-bold text-white">
-                Room Inclusions &amp; Amenities
+                Amenities &amp; Features
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {room.amenities.map((amenity, idx) => (
-                  <div key={idx} className="flex items-center gap-2.5 p-3 rounded-xl bg-navy-900/40 border border-white/5">
-                    <CheckCircle2 className="w-4 h-4 text-brand-400 shrink-0" />
+                  <div key={idx} className="flex items-center gap-2.5 p-3 rounded-xl bg-[#12161f]/50 border border-white/5">
+                    <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />
                     <span className="text-xs sm:text-sm text-stone-200">{amenity}</span>
                   </div>
                 ))}
@@ -184,13 +184,13 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
             </div>
           </div>
 
-          {/* Right Column: Sticky Booking & Reservation Card */}
+          {/* Right: Booking Request Sidebar */}
           <div className="lg:col-span-4">
-            <div className="sticky top-28 bg-navy-900/90 border border-brand-500/30 rounded-3xl p-6 sm:p-7 shadow-luxury-dark space-y-6">
+            <div className="sticky top-28 bg-[#12161f]/90 border border-[#C5A880]/30 rounded-3xl p-6 sm:p-7 shadow-xl space-y-6">
               <div className="space-y-1 pb-4 border-b border-white/10">
-                <div className="text-xs text-stone-400">Price per night</div>
+                <div className="text-xs text-stone-400">Rate per night</div>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-3xl font-bold text-brand-400">
+                  <span className="font-serif text-3xl font-bold text-[#d4bc96]">
                     {formatNaira(room.pricePerNight)}
                   </span>
                   <span className="text-xs text-stone-400">/ night</span>
@@ -200,53 +200,52 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
                 </div>
               </div>
 
-              {/* Direct Booking Privilege Highlights */}
               <div className="space-y-2 text-xs text-stone-300">
                 <div className="flex items-center gap-2 text-emerald-400 font-medium">
                   <Zap className="w-4 h-4" />
-                  <span>24/7 Uninterrupted Clean Power Guaranteed</span>
-                </div>
-                <div className="flex items-center gap-2 text-brand-300">
-                  <Plane className="w-4 h-4" />
-                  <span>Free Chauffeur Shuttle to MMIA/MMA2</span>
+                  <span>24/7 Unbroken Power &amp; Air Conditioning</span>
                 </div>
                 <div className="flex items-center gap-2 text-stone-300">
-                  <ShieldCheck className="w-4 h-4 text-blue-400" />
-                  <span>Pay on Arrival or Online Transfer</span>
+                  <Wifi className="w-4 h-4 text-blue-400" />
+                  <span>High-Speed Fibre WiFi Included</span>
+                </div>
+                <div className="flex items-center gap-2 text-stone-300">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <span>24/7 On-Site Security &amp; CCTV</span>
                 </div>
               </div>
 
-              {/* Direct Booking Action */}
+              {/* Action Buttons */}
               <div className="space-y-3 pt-2">
                 <Link
                   href={`/book?roomId=${room.id}`}
-                  className="w-full bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 text-navy-950 font-bold py-3.5 px-4 rounded-xl text-sm shadow-glow transition-all flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
+                  className="w-full bg-gradient-to-r from-[#C5A880] to-[#b39164] hover:from-[#d4bc96] hover:to-[#c5a880] text-[#12161f] font-bold py-3.5 px-4 rounded-xl text-sm shadow-md transition-all flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>Reserve This Room Now</span>
+                  <span>BOOK THIS ROOM</span>
                 </Link>
 
                 <a
-                  href={getWhatsAppLink(`Hello Ikeja Airport View, I would like to reserve the ${room.name} (₦${room.pricePerNight.toLocaleString()}/night). Please assist me.`)}
+                  href={getWhatsAppLink(`Hello Ikeja Airport View Apartment Hotel, I would like to inquire about reserving the ${room.name} (${formatNaira(room.pricePerNight)}/night).`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-medium py-3 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Instant Booking via WhatsApp</span>
+                  <span>Inquire on WhatsApp</span>
                 </a>
 
                 <a
                   href={`tel:${HOTEL_INFO.phone}`}
-                  className="w-full bg-navy-950 hover:bg-navy-800 text-stone-300 border border-white/10 font-medium py-2.5 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
+                  className="w-full bg-[#0e121a] hover:bg-[#1a202c] text-stone-300 border border-white/10 font-medium py-2.5 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
                 >
-                  <Phone className="w-3.5 h-3.5 text-brand-400" />
+                  <Phone className="w-3.5 h-3.5 text-[#C5A880]" />
                   <span>Call Front Desk: {HOTEL_INFO.phone}</span>
                 </a>
               </div>
 
               <div className="pt-4 border-t border-white/10 text-[11px] text-stone-400 text-center">
-                Need customized corporate rates or airport day-use? Contact our reservations team directly 24/7.
+                6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos
               </div>
             </div>
           </div>

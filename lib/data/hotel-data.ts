@@ -215,21 +215,42 @@ export const AMENITIES_LIST: Amenity[] = [
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
+  // Nigerian Heritage
   {
     id: "menu-1",
     name: "Authentic Smoked Party Jollof & Grilled Chicken",
     category: "Nigerian Heritage",
-    description: "Signature Nigerian firewood-aroma jollof rice served with spiced grilled quarter chicken, golden fried plantains (dodo), and fresh salad.",
+    description: "Signature Nigerian firewood-aroma jollof rice served with spiced grilled quarter chicken, golden fried plantains (dodo), and fresh garden salad.",
     price: 9500,
     isChefSpecial: true,
     isSpicy: true,
     image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=800&q=80",
   },
   {
+    id: "menu-4",
+    name: "Traditional Egusi or Ogbono Soup with Semo / Pounded Yam",
+    category: "Nigerian Heritage",
+    description: "Rich melon seed soup with spinach, assorted tender beef, dried catfish, and shaki, served piping hot with your choice of pounded yam or semovita.",
+    price: 11500,
+    isChefSpecial: true,
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "menu-7",
+    name: "Native Seafood Okro Deluxe with Jumbo Prawns",
+    category: "Nigerian Heritage",
+    description: "Freshly sliced crunchy okra prepared with fresh crabs, calamari rings, jumbo tiger prawns, and uziza leaf infusion, served with eba or poundo.",
+    price: 14500,
+    isChefSpecial: true,
+    image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80",
+  },
+
+  // Starters & Grills
+  {
     id: "menu-2",
-    name: "Lagos Fresh Fish & Native Pepper Soup",
+    name: "Lagos Fresh Catfish & Native Pepper Soup",
     category: "Starters & Grills",
-    description: "Fresh catfish or goat meat simmered in authentic fragrant Nigerian medicinal spices, uziza leaves, and aromatic pepper broth.",
+    description: "Fresh point-and-kill catfish simmered in authentic fragrant Nigerian medicinal herbs, uziza leaves, and aromatic pepper broth.",
     price: 8500,
     isChefSpecial: true,
     isSpicy: true,
@@ -237,38 +258,117 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "menu-3",
-    name: "Ikeja Charcoal Suya Platter",
+    name: "Ikeja Charcoal Beef Suya Platter",
     category: "Starters & Grills",
-    description: "Tender beef slices grilled over hot coals with traditional Yaji spice rub, served with sliced onions, sweet tomatoes, and cabbage.",
+    description: "Tender beef fillets grilled over hot coals with traditional northern Yaji spice rub, served with sliced onions, sweet tomatoes, and lime wedges.",
     price: 7500,
     isSpicy: true,
     image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80",
   },
   {
-    id: "menu-4",
-    name: "Traditional Egusi or Ogbono Soup with Semo/Poundo",
-    category: "Nigerian Heritage",
-    description: "Rich melon seed soup with bitterleaf or spinach, assorted meat, dried fish, served piping hot with pounded yam or eba.",
-    price: 10500,
+    id: "menu-8",
+    name: "Spiced Peppered Goat Meat (Asun Platter)",
+    category: "Starters & Grills",
+    description: "Slow-roasted tender goat meat sautéed with fiery scotch bonnet peppers, sweet red onions, and bell peppers.",
+    price: 8500,
     isChefSpecial: true,
+    isSpicy: true,
     image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
   },
+
+  // Continental & Mains
+  {
+    id: "menu-9",
+    name: "Grilled Jumbo Tiger Prawns with Garlic Butter",
+    category: "Continental & Mains",
+    description: "Char-grilled Atlantic tiger prawns basted in garlic-lemon herb butter, served with sautéed potatoes or basmati rice and steamed seasonal greens.",
+    price: 15500,
+    isChefSpecial: true,
+    image: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "menu-10",
+    name: "Prime Beef Ribeye Steak with Herb Fries",
+    category: "Continental & Mains",
+    description: "Aged 300g ribeye steak seared to perfection with rosemary garlic butter, black peppercorn sauce, and hand-cut herb potato fries.",
+    price: 16500,
+    image: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "menu-11",
+    name: "Creamy Chicken & Mushroom Fettuccine Alfredo",
+    category: "Continental & Mains",
+    description: "Al dente fettuccine ribbons tossed in a rich parmesan and cream sauce with tender grilled chicken breast strips and sautéed button mushrooms.",
+    price: 11000,
+    image: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "menu-12",
+    name: "Executive Triple-Decker Club Sandwich",
+    category: "Continental & Mains",
+    description: "Toasted brioche bread layered with grilled chicken, crispy bacon, fried egg, cheddar cheese, crisp lettuce, tomato, and seasoned French fries.",
+    price: 8500,
+    image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80",
+  },
+
+  // Breakfast
   {
     id: "menu-5",
     name: "Executive English & Nigerian Breakfast Platter",
     category: "Breakfast",
-    description: "Choice of scrambled farm eggs, sausages, baked beans, toast with butter, or boiled yam with spiced fried egg sauce and hot coffee.",
+    description: "Choice of scrambled farm eggs, beef sausages, baked beans, toast with butter, or boiled yam with spiced fried egg & tomato sauce and hot beverage.",
     price: 6500,
     image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=80",
   },
   {
+    id: "menu-13",
+    name: "Fresh Fluffy Buttermilk Pancakes & Fruit Medley",
+    category: "Breakfast",
+    description: "Three golden buttermilk pancakes served with pure maple syrup, whipped butter, and a bowl of fresh seasonal Lagos fruit slices.",
+    price: 5500,
+    isVegetarian: true,
+    image: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80",
+  },
+
+  // Rooftop Bar & Cocktails
+  {
     id: "menu-6",
-    name: "Classic Nigerian Chapman & Refreshing Mocktails",
+    name: "Signature Lagos Chapman & Craft Mocktails",
     category: "Rooftop Bar & Cocktails",
-    description: "Refreshing blend of citrus sodas, Angostura bitters touch, cucumber, citrus slices, and grenadine cordial.",
+    description: "Refreshing blend of citrus sodas, Angostura bitters touch, cucumber ribbons, fresh citrus wheels, and rich grenadine cordial.",
     price: 3500,
     isVegetarian: true,
     image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "menu-14",
+    name: "Ikeja Sunset Passion Fruit Mojito",
+    category: "Rooftop Bar & Cocktails",
+    description: "Muddled fresh mint leaves, zesty lime wedges, passion fruit puree, white rum touch or soda, and crushed ice.",
+    price: 4500,
+    isChefSpecial: true,
+    image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+  },
+
+  // Desserts
+  {
+    id: "menu-15",
+    name: "Warm Molten Belgian Chocolate Lava Cake",
+    category: "Desserts",
+    description: "Rich dark chocolate cake with an oozing warm chocolate center, served with a scoop of French vanilla bean ice cream.",
+    price: 4500,
+    isVegetarian: true,
+    isChefSpecial: true,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "menu-16",
+    name: "Fresh Tropical Lagos Fruit Platter",
+    category: "Desserts",
+    description: "Chilled slices of sweet local pineapple, ripe watermelon, pawpaw, and mint leaves with honey drizzle.",
+    price: 3500,
+    isVegetarian: true,
+    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
   }
 ];
 
@@ -305,6 +405,17 @@ export const REVIEWS_DATA: Review[] = [
     verifiedStay: true,
     roomStayed: "Executive Serviced Apartment",
     source: "Direct Guest",
+  },
+  {
+    id: "rev-4",
+    guestName: "Tunde Bakare",
+    guestLocation: "Lekki, Lagos",
+    rating: 5,
+    date: "June 2026",
+    comment: "The rooftop terrace was a pleasant surprise! Enjoyed their smoked jollof and fresh chapman mocktail with a cool evening breeze after my meeting off Awolowo Road. Will definitely return.",
+    verifiedStay: true,
+    roomStayed: "Standard Room",
+    source: "Direct Guest",
   }
 ];
 
@@ -312,7 +423,7 @@ export const FAQS_DATA: FAQ[] = [
   {
     category: "Airport & Transit",
     question: "Where is Ikeja Airport View Apartment Hotel located?",
-    answer: "We are located at 6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos, Nigeria. This central Ikeja location provides rapid access to both the International Airport (MMIA) and Domestic Airport (MMA2), as well as Ikeja GRA and commercial hubs.",
+    answer: "We are located at 6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos, Nigeria. This central Ikeja location provides rapid 10-15 minute access to both Murtala Muhammed International Airport (MMIA) and Domestic Airport (MMA2), as well as Computer Village, Allen Avenue, and Ikeja GRA.",
   },
   {
     category: "Rooms & Booking",
@@ -321,17 +432,17 @@ export const FAQS_DATA: FAQ[] = [
   },
   {
     category: "Facilities & Security",
-    question: "Is electricity power 24/7?",
-    answer: "Yes. We maintain a reliable power infrastructure with industrial backup generators to ensure uninterrupted electricity, continuous air conditioning, and stable high-speed WiFi at all times.",
+    question: "Is electricity power supply 24/7 uninterrupted?",
+    answer: "Yes. We maintain a reliable multi-tier power infrastructure with heavy-duty backup diesel generators to ensure uninterrupted 24/7 electricity, continuous air conditioning, and stable high-speed WiFi at all times.",
   },
   {
     category: "Payment & Check-in",
     question: "What are the check-in and check-out times?",
-    answer: "Standard check-in is from 2:00 PM, and check-out is at 12:00 PM. We also accommodate early check-ins and late check-outs subject to room availability upon request.",
+    answer: "Standard check-in is from 2:00 PM (WAT), and check-out is at 12:00 PM (WAT). We also accommodate flexible short stays, early check-ins, and late check-outs subject to room availability upon request.",
   },
   {
     category: "Facilities & Security",
-    question: "Is there on-site security?",
-    answer: "Yes, our premises are protected 24/7 with dedicated on-site security guards, electronic access control, and 24-hour CCTV monitoring.",
+    question: "Is there on-site parking and security?",
+    answer: "Yes, our premises provide secure on-site parking protected 24/7 with dedicated security personnel, access control, and 24-hour CCTV monitoring.",
   }
 ];

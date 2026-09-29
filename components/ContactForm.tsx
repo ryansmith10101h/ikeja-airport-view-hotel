@@ -55,20 +55,20 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-navy-900/90 border border-emerald-500/30 rounded-3xl p-8 sm:p-10 text-center space-y-5 shadow-luxury-dark">
-        <div className="w-16 h-16 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+      <div className="bg-[#12161f]/90 border border-emerald-500/30 rounded-3xl p-8 sm:p-10 text-center space-y-5 shadow-2xl">
+        <div className="w-16 h-16 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto shadow-md">
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <div className="space-y-2">
           <h3 className="font-serif text-2xl font-bold text-white">Enquiry Received!</h3>
           <p className="text-sm text-stone-300 max-w-md mx-auto leading-relaxed">
-            Thank you for reaching out to Ikeja Airport View. Our front desk &amp; reservations team will respond to your phone or email within 15 minutes.
+            Thank you for reaching out to Ikeja Airport View. Our front desk &amp; reservations team will respond to your phone or email shortly.
           </p>
         </div>
         <div className="pt-2">
           <button
             onClick={() => setStatus("idle")}
-            className="px-6 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-stone-200 text-xs font-semibold transition-colors"
+            className="px-6 py-2.5 rounded-xl bg-[#1a202c] hover:bg-[#252d3d] text-stone-200 text-xs font-semibold transition-colors border border-white/10"
           >
             Send Another Message
           </button>
@@ -78,7 +78,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-navy-900/80 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-luxury-dark">
+    <form onSubmit={handleSubmit} className="bg-[#12161f]/80 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
       {status === "error" && (
         <div className="p-4 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs flex items-start justify-between gap-3">
           <div className="flex items-start gap-2">
@@ -108,8 +108,8 @@ export default function ContactForm() {
             required
             value={formData.name}
             onChange={handleChange}
-            placeholder="e.g. Dr. Kalu Okonkwo"
-            className="w-full bg-navy-950/80 border border-white/15 focus:border-brand-400 focus:ring-1 focus:ring-brand-400 rounded-xl py-3 px-4 text-sm text-white placeholder:text-stone-500 outline-none transition-all"
+            placeholder="e.g. Oluwaseun Adeyemi"
+            className="w-full bg-[#1a202c] border border-white/15 focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880] rounded-xl py-3 px-4 text-sm text-white placeholder:text-stone-500 outline-none transition-all"
           />
         </div>
 
@@ -124,8 +124,8 @@ export default function ContactForm() {
             required
             value={formData.email}
             onChange={handleChange}
-            placeholder="e.g. kalu@example.com"
-            className="w-full bg-navy-950/80 border border-white/15 focus:border-brand-400 focus:ring-1 focus:ring-brand-400 rounded-xl py-3 px-4 text-sm text-white placeholder:text-stone-500 outline-none transition-all"
+            placeholder="e.g. seun@example.com"
+            className="w-full bg-[#1a202c] border border-white/15 focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880] rounded-xl py-3 px-4 text-sm text-white placeholder:text-stone-500 outline-none transition-all"
           />
         </div>
       </div>
@@ -143,7 +143,7 @@ export default function ContactForm() {
             value={formData.phone}
             onChange={handleChange}
             placeholder="+234 803 123 4567"
-            className="w-full bg-navy-950/80 border border-white/15 focus:border-brand-400 focus:ring-1 focus:ring-brand-400 rounded-xl py-3 px-4 text-sm text-white placeholder:text-stone-500 outline-none transition-all"
+            className="w-full bg-[#1a202c] border border-white/15 focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880] rounded-xl py-3 px-4 text-sm text-white placeholder:text-stone-500 outline-none transition-all"
           />
         </div>
 
@@ -156,13 +156,13 @@ export default function ContactForm() {
             name="serviceType"
             value={formData.serviceType}
             onChange={handleChange}
-            className="w-full bg-navy-950/80 border border-white/15 focus:border-brand-400 focus:ring-1 focus:ring-brand-400 rounded-xl py-3 px-4 text-sm text-white outline-none transition-all appearance-none"
+            className="w-full bg-[#1a202c] border border-white/15 focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880] rounded-xl py-3 px-4 text-sm text-white outline-none transition-all appearance-none"
           >
-            <option value="general" className="bg-navy-900">General Reservation Enquiry</option>
-            <option value="airport_transit" className="bg-navy-900">Airport Chauffeur Shuttle / Day-Use</option>
-            <option value="events_banquet" className="bg-navy-900">Executive Boardroom / Rooftop Event</option>
-            <option value="corporate_booking" className="bg-navy-900">Corporate &amp; Group Long-stay Contract</option>
-            <option value="dining_reservation" className="bg-navy-900">The Horizon Restaurant Table Booking</option>
+            <option value="general" className="bg-[#12161f]">General Reservation Enquiry</option>
+            <option value="airport_transit" className="bg-[#12161f]">Airport Transit &amp; Day-Use Rest</option>
+            <option value="events_banquet" className="bg-[#12161f]">Meeting Room &amp; Rooftop Gathering</option>
+            <option value="corporate_booking" className="bg-[#12161f]">Serviced Apartment Long-Stay</option>
+            <option value="dining_reservation" className="bg-[#12161f]">Dining Table / Rooftop Bar Reservation</option>
           </select>
         </div>
       </div>
@@ -178,8 +178,8 @@ export default function ContactForm() {
           required
           value={formData.subject}
           onChange={handleChange}
-          placeholder="e.g. Airport Shuttle schedule &amp; Executive Suite for Oct 12"
-          className="w-full bg-navy-950/80 border border-white/15 focus:border-brand-400 focus:ring-1 focus:ring-brand-400 rounded-xl py-3 px-4 text-sm text-white placeholder:text-stone-500 outline-none transition-all"
+          placeholder="e.g. Serviced Apartment inquiry for 2 weeks in October"
+          className="w-full bg-[#1a202c] border border-white/15 focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880] rounded-xl py-3 px-4 text-sm text-white placeholder:text-stone-500 outline-none transition-all"
         />
       </div>
 
@@ -194,8 +194,8 @@ export default function ContactForm() {
           required
           value={formData.message}
           onChange={handleChange}
-          placeholder="Please let us know your requirements, flight details, or specific preferences..."
-          className="w-full bg-navy-950/80 border border-white/15 focus:border-brand-400 focus:ring-1 focus:ring-brand-400 rounded-xl py-3 px-4 text-sm text-white placeholder:text-stone-500 outline-none transition-all resize-y"
+          placeholder="Please tell us your dates, room preferences, or questions..."
+          className="w-full bg-[#1a202c] border border-white/15 focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880] rounded-xl py-3 px-4 text-sm text-white placeholder:text-stone-500 outline-none transition-all resize-y"
         />
       </div>
 
@@ -204,7 +204,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="w-full sm:w-auto bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 text-navy-950 font-bold px-8 py-3.5 rounded-xl text-sm shadow-glow transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+          className="w-full sm:w-auto bg-gradient-to-r from-[#C5A880] to-[#b39164] hover:from-[#d4bc96] hover:to-[#c5a880] text-[#12161f] font-bold px-8 py-3.5 rounded-full text-sm shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50 hover:scale-105"
         >
           {status === "loading" ? (
             <>
@@ -223,7 +223,7 @@ export default function ContactForm() {
           href={getWhatsAppLink("Hello Ikeja Airport View, I would like to make an inquiry via WhatsApp.")}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-emerald-950/60 border border-emerald-500/30 hover:bg-emerald-900/60 text-emerald-300 text-xs font-medium py-3 px-5 rounded-xl transition-colors"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-emerald-950/80 border border-emerald-500/30 hover:bg-emerald-900/80 text-emerald-300 text-xs font-semibold py-3.5 px-5 rounded-full transition-colors"
         >
           <MessageSquare className="w-4 h-4 text-emerald-400" />
           <span>Or Chat Live on WhatsApp</span>

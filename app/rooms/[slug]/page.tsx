@@ -251,6 +251,57 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
           </div>
         </div>
       </div>
+
+      {/* Other Accommodations Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-white/10 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span className="text-xs uppercase font-bold tracking-widest text-[#C5A880]">More Options</span>
+            <h2 className="font-serif text-2xl font-bold text-white">Other Rooms &amp; Suites</h2>
+          </div>
+          <Link href="/rooms" className="text-xs font-semibold text-[#d4bc96] hover:underline">
+            View All Rooms &rarr;
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {ROOMS_DATA.filter((r) => r.slug !== slug).slice(0, 3).map((otherRoom) => (
+            <div
+              key={otherRoom.id}
+              className="bg-[#12161f]/80 rounded-2xl overflow-hidden border border-white/10 hover:border-[#C5A880]/40 transition-all p-4 space-y-3 shadow-lg flex flex-col justify-between"
+            >
+              <div className="space-y-2">
+                <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#0e121a]">
+                  <Image
+                    src={otherRoom.featuredImage}
+                    alt={otherRoom.name}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <h3 className="font-serif text-base font-bold text-white">
+                  <Link href={`/rooms/${otherRoom.slug}`} className="hover:text-[#d4bc96] transition-colors">
+                    {otherRoom.name}
+                  </Link>
+                </h3>
+                <p className="text-xs text-stone-400 line-clamp-2">{otherRoom.tagline}</p>
+              </div>
+
+              <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                <span className="text-sm font-bold text-[#d4bc96] font-serif">
+                  {formatNaira(otherRoom.pricePerNight)} <span className="text-[10px] text-stone-400 font-sans">/ nt</span>
+                </span>
+                <Link
+                  href={`/rooms/${otherRoom.slug}`}
+                  className="text-xs text-stone-300 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 transition-colors"
+                >
+                  View Details
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

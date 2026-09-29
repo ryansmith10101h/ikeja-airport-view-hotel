@@ -20,7 +20,10 @@ import {
   Building2,
   MapPin,
   ExternalLink,
-  Plus
+  Plus,
+  Search,
+  Download,
+  Printer
 } from "lucide-react";
 import { Booking, Enquiry, Room } from "@/lib/types";
 import { formatNaira, getWhatsAppLink } from "@/lib/utils";
@@ -34,6 +37,7 @@ export default function AdminDashboardPage() {
   const [rooms, setRooms] = useState<Room[]>(ROOMS_DATA);
   const [isLoading, setIsLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [updatingRef, setUpdatingRef] = useState<string | null>(null);
 
   const fetchData = async () => {
@@ -86,9 +90,44 @@ export default function AdminDashboardPage() {
     router.push("/admin/login");
   };
 
-  const filteredBookings = statusFilter === "all" 
-    ? bookings 
-    : bookings.filter((b) => b.bookingStatus === statusFilter);
+  const filteredBookings = bookings.filter((b) => {
+    const matchesStatus = statusFilter === "all" || b.bookingStatus === statusFilter;
+    const matchesSearch = !searchQuery.trim() || 
+      b.guestName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      b.referenceNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      b.guestPhone.includes(searchQuery) ||
+      b.roomName.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesStatus && matchesSearch;
+  });
+
+  const exportToCSV = () => {
+    if (bookings.length === 0) return;
+    const headers = ["Reference", "Guest Name", "Phone", "Email", "Room", "Check In", "Check Out", "Nights", "Amount (NGN)", "Airport Shuttle", "Status", "Created At"];
+    const rows = filteredBookings.map((b) => [
+      b.referenceNumber,
+      `"${b.guestName.replace(/"/g, '""')}"`,
+      b.guestPhone,
+      b.guestEmail,
+      `"${b.roomName.replace(/"/g, '""')}"`,
+      b.checkInDate,
+      b.checkOutDate,
+      b.totalNights,
+      b.totalAmount,
+      b.airportPickup ? "Yes" : "No",
+      b.bookingStatus,
+      b.createdAt,
+    ]);
+
+    const csvContent = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", `Ikeja_Airport_View_Bookings_${new Date().toISOString().split("T")[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   const totalRevenue = bookings.reduce((acc, b) => acc + (b.bookingStatus !== "cancelled" ? b.totalAmount : 0), 0);
   const confirmedCount = bookings.filter((b) => b.bookingStatus === "confirmed" || b.bookingStatus === "checked_in").length;
@@ -120,6 +159,14 @@ export default function AdminDashboardPage() {
           </button>
 
           <button
+            onClick={exportToCSV}
+            className="p-2.5 rounded-xl bg-[#12161f] hover:bg-[#1a202c] text-stone-300 border border-white/10 transition-colors flex items-center gap-2 text-xs"
+          >
+            <Download className="w-4 h-4 text-[#C5A880]" />
+            <span className="hidden sm:inline">Export CSV</span>
+          </button>
+
+          <button
             onClick={handleLogout}
             className="p-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 transition-colors flex items-center gap-2 text-xs font-semibold"
           >
@@ -131,7 +178,7 @@ export default function AdminDashboardPage() {
 
       {/* Metrics Overview */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div className="p-6 rounded-2xl bg-[#12161f]/80 border border-white/10 space-y-2">
+        <div className="p-6 rounded-2xl bg-[#12161f]/80 border border-white/10 space-y-2 shadow-lg">
           <div className="text-xs text-stone-400">Total Bookings Value</div>
           <div className="font-serif text-2xl font-bold text-[#d4bc96]">
             {formatNaira(totalRevenue)}
@@ -139,7 +186,7 @@ export default function AdminDashboardPage() {
           <div className="text-[11px] text-stone-400">{bookings.length} total booking requests</div>
         </div>
 
-        <div className="p-6 rounded-2xl bg-[#12161f]/80 border border-white/10 space-y-2">
+        <div className="p-6 rounded-2xl bg-[#12161f]/80 border border-white/10 space-y-2 shadow-lg">
           <div className="text-xs text-stone-400">Confirmed / Checked-in</div>
           <div className="font-serif text-2xl font-bold text-emerald-400">
             {confirmedCount}
@@ -147,7 +194,7 @@ export default function AdminDashboardPage() {
           <div className="text-[11px] text-emerald-400/80">Active stays &amp; arrivals</div>
         </div>
 
-        <div className="p-6 rounded-2xl bg-[#12161f]/80 border border-white/10 space-y-2">
+        <div className="p-6 rounded-2xl bg-[#12161f]/80 border border-white/10 space-y-2 shadow-lg">
           <div className="text-xs text-stone-400">Pending Review</div>
           <div className="font-serif text-2xl font-bold text-amber-400">
             {pendingCount}
@@ -155,7 +202,7 @@ export default function AdminDashboardPage() {
           <div className="text-[11px] text-amber-400/80">Awaiting confirmation</div>
         </div>
 
-        <div className="p-6 rounded-2xl bg-[#12161f]/80 border border-white/10 space-y-2">
+        <div className="p-6 rounded-2xl bg-[#12161f]/80 border border-white/10 space-y-2 shadow-lg">
           <div className="text-xs text-stone-400">Guest Enquiries</div>
           <div className="font-serif text-2xl font-bold text-blue-400">
             {enquiries.length}
@@ -170,7 +217,7 @@ export default function AdminDashboardPage() {
           onClick={() => setActiveTab("bookings")}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
             activeTab === "bookings"
-              ? "bg-[#C5A880] text-[#12161f] shadow-sm"
+              ? "bg-[#C5A880] text-[#12161f] shadow-sm font-bold"
               : "text-stone-300 hover:text-white hover:bg-white/5"
           }`}
         >
@@ -181,7 +228,7 @@ export default function AdminDashboardPage() {
           onClick={() => setActiveTab("rooms")}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
             activeTab === "rooms"
-              ? "bg-[#C5A880] text-[#12161f] shadow-sm"
+              ? "bg-[#C5A880] text-[#12161f] shadow-sm font-bold"
               : "text-stone-300 hover:text-white hover:bg-white/5"
           }`}
         >
@@ -192,7 +239,7 @@ export default function AdminDashboardPage() {
           onClick={() => setActiveTab("enquiries")}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
             activeTab === "enquiries"
-              ? "bg-[#C5A880] text-[#12161f] shadow-sm"
+              ? "bg-[#C5A880] text-[#12161f] shadow-sm font-bold"
               : "text-stone-300 hover:text-white hover:bg-white/5"
           }`}
         >
@@ -203,7 +250,7 @@ export default function AdminDashboardPage() {
           onClick={() => setActiveTab("hotel_info")}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
             activeTab === "hotel_info"
-              ? "bg-[#C5A880] text-[#12161f] shadow-sm"
+              ? "bg-[#C5A880] text-[#12161f] shadow-sm font-bold"
               : "text-stone-300 hover:text-white hover:bg-white/5"
           }`}
         >
@@ -214,26 +261,39 @@ export default function AdminDashboardPage() {
       {/* TAB 1: BOOKING REQUESTS */}
       {activeTab === "bookings" && (
         <div className="bg-[#12161f]/80 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <h2 className="font-serif text-xl font-bold text-white flex items-center gap-2">
               <Calendar className="w-5 h-5 text-[#C5A880]" />
               <span>Guest Booking Requests</span>
             </h2>
 
-            {/* Status Filter */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-stone-400">Filter:</span>
-              <select
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="bg-[#1a202c] border border-white/10 text-xs text-white rounded-lg px-3 py-1.5 outline-none"
-              >
-                <option value="all">All Statuses</option>
-                <option value="pending">Pending</option>
-                <option value="confirmed">Confirmed</option>
-                <option value="checked_in">Checked In</option>
-                <option value="cancelled">Cancelled</option>
-              </select>
+            {/* Search & Status Filter */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="relative">
+                <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Search guest, ref, phone..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="bg-[#1a202c] border border-white/10 text-xs text-white rounded-xl pl-9 pr-3 py-2 outline-none w-56 sm:w-64 focus:border-[#C5A880]"
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-stone-400">Filter:</span>
+                <select
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="bg-[#1a202c] border border-white/10 text-xs text-white rounded-xl px-3 py-2 outline-none focus:border-[#C5A880]"
+                >
+                  <option value="all">All Statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="checked_in">Checked In</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
             </div>
           </div>
 

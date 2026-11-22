@@ -7,28 +7,22 @@ import { getWhatsAppLink } from "@/lib/utils";
 export default function AirportProximityBadge() {
   const airportPoints = [
     {
-      terminal: "MMA2 Domestic Terminal (Air Peace, Ibom Air, ValueJet)",
-      distance: "3.8 km",
-      time: "8-10 Minutes",
-      service: "Fast connection for all Nigerian domestic flight departures",
+      terminal: "MMA2 Domestic Terminal (Local Airport)",
+      distance: "About 1 km",
+      time: "Local Airport",
+      service: "About 1 km from the local airport for fast domestic connections",
     },
     {
-      terminal: "Murtala Muhammed International (MMIA Terminal 1 & 2)",
-      distance: "4.5 km",
-      time: "10-15 Minutes",
-      service: "Direct access via Awolowo Way & Airport Road for overseas flights",
+      terminal: "Murtala Muhammed International (MMIA)",
+      distance: "About 3 km",
+      time: "International Airport",
+      service: "About 3 km from the international airport for overseas flights",
     },
     {
-      terminal: "Ikeja Business District & Computer Village",
-      distance: "0.2 km",
-      time: "2 Minutes Walk",
-      service: "Immediate walking proximity to commercial centers off Medical Road",
-    },
-    {
-      terminal: "Ikeja GRA, Allen Avenue & Ikeja City Mall (ICM)",
-      distance: "2.5 km",
-      time: "5-8 Minutes",
-      service: "Upscale dining, banking headquarters, shopping, and cinema",
+      terminal: "Computer Village",
+      distance: "About 5 to 8 minutes' walk",
+      time: "Walking Distance",
+      service: "Immediate walking proximity off Medical Road to commercial centers",
     },
   ];
 
@@ -57,11 +51,11 @@ export default function AirportProximityBadge() {
           <div className="space-y-2 pt-2">
             <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-300">
               <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />
-              <span>Easy airport transfer coordination upon request</span>
+              <span>Airport shuttle on request (fee applies)</span>
             </div>
             <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-300">
               <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />
-              <span>24/7 constant power &amp; high-speed fibre internet</span>
+              <span>24-hour power supply &amp; free Wi-Fi</span>
             </div>
             <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-300">
               <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />

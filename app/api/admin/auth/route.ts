@@ -1,5 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 
+export async function GET(req: NextRequest) {
+  const session = req.cookies.get("admin_session")?.value;
+  if (session === "authenticated_staff") {
+    return NextResponse.json({ authenticated: true });
+  }
+  return NextResponse.json({ authenticated: false }, { status: 401 });
+}
+
 export async function POST(req: NextRequest) {
   try {
     const { passcode } = await req.json();

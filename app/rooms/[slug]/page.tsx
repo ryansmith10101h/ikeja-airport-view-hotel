@@ -3,24 +3,24 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
-import { 
-  Users, 
-  Maximize2, 
-  Bed, 
-  Plane, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Zap, 
-  Wifi, 
-  Phone, 
-  MessageSquare, 
+import {
+  Users,
+  Maximize2,
+  Bed,
+  Plane,
+  CheckCircle2,
+  ShieldCheck,
+  Zap,
+  Wifi,
+  Phone,
+  MessageSquare,
   ArrowLeft,
   Calendar,
   Sparkles,
   Building2
 } from "lucide-react";
 import { ROOMS_DATA, HOTEL_INFO } from "@/lib/data/hotel-data";
-import { formatNaira, formatUSD, getWhatsAppLink } from "@/lib/utils";
+import { formatNaira, getWhatsAppLink } from "@/lib/utils";
 
 interface RoomDetailPageProps {
   params: Promise<{
@@ -188,30 +188,29 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
           <div className="lg:col-span-4">
             <div className="sticky top-28 bg-[#12161f]/90 border border-[#C5A880]/30 rounded-3xl p-6 sm:p-7 shadow-xl space-y-6">
               <div className="space-y-1 pb-4 border-b border-white/10">
-                <div className="text-xs text-stone-400">Rate per night</div>
+                <div className="text-xs text-stone-400">Nightly Rate</div>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-3xl font-bold text-[#d4bc96]">
-                    {formatNaira(room.pricePerNight)}
+                  <span className="font-serif text-2xl sm:text-3xl font-bold text-[#d4bc96]">
+                    Rate on request
                   </span>
-                  <span className="text-xs text-stone-400">/ night</span>
                 </div>
                 <div className="text-xs text-stone-400">
-                  Approx. {formatUSD(room.priceUsd)} USD
+                  Sample rate: {formatNaira(room.pricePerNight)} / night
                 </div>
               </div>
 
               <div className="space-y-2 text-xs text-stone-300">
                 <div className="flex items-center gap-2 text-emerald-400 font-medium">
                   <Zap className="w-4 h-4" />
-                  <span>24/7 Unbroken Power &amp; Air Conditioning</span>
+                  <span>24-Hour Power Supply &amp; Air Conditioning</span>
                 </div>
                 <div className="flex items-center gap-2 text-stone-300">
                   <Wifi className="w-4 h-4 text-blue-400" />
-                  <span>High-Speed Fibre WiFi Included</span>
+                  <span>Free Wi-Fi Included</span>
                 </div>
                 <div className="flex items-center gap-2 text-stone-300">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>24/7 On-Site Security &amp; CCTV</span>
+                  <span>24-Hour On-Site Security</span>
                 </div>
               </div>
 
@@ -222,11 +221,11 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
                   className="w-full bg-gradient-to-r from-[#C5A880] to-[#b39164] hover:from-[#d4bc96] hover:to-[#c5a880] text-[#12161f] font-bold py-3.5 px-4 rounded-xl text-sm shadow-md transition-all flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>BOOK THIS ROOM</span>
+                  <span>REQUEST TO BOOK</span>
                 </Link>
 
                 <a
-                  href={getWhatsAppLink(`Hello Ikeja Airport View Apartment Hotel, I would like to inquire about reserving the ${room.name} (${formatNaira(room.pricePerNight)}/night).`)}
+                  href={getWhatsAppLink(`Hello Ikeja Airport View Apartment Hotel, I would like to inquire about reserving the ${room.name}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-medium py-3 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
@@ -288,9 +287,14 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
               </div>
 
               <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                <span className="text-sm font-bold text-[#d4bc96] font-serif">
-                  {formatNaira(otherRoom.pricePerNight)} <span className="text-[10px] text-stone-400 font-sans">/ nt</span>
-                </span>
+                <div>
+                  <div className="text-xs font-bold text-[#d4bc96] font-serif">
+                    Rate on request
+                  </div>
+                  <div className="text-[10px] text-stone-400">
+                    Sample: {formatNaira(otherRoom.pricePerNight)}
+                  </div>
+                </div>
                 <Link
                   href={`/rooms/${otherRoom.slug}`}
                   className="text-xs text-stone-300 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 transition-colors"

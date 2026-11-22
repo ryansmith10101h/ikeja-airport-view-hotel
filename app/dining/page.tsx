@@ -47,11 +47,14 @@ export default function DiningPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center space-y-2">
           <span className="text-xs uppercase font-bold tracking-widest text-[#C5A880]">
-            Freshly Prepared Daily
+            Sample Menu
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
-            Curated A La Carte Menu
+            Sample Dining &amp; Rooftop Offerings
           </h2>
+          <p className="text-xs text-stone-400">
+            Demo concept — content and rates to be confirmed with the hotel.
+          </p>
         </div>
 
         <DiningMenuViewer menuItems={MENU_ITEMS} />

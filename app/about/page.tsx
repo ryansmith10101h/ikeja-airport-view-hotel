@@ -64,15 +64,15 @@ export default function AboutPage() {
             <div className="space-y-3 pt-2">
               <div className="flex items-center gap-2 text-sm text-stone-200">
                 <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />
-                <span>24/7 uninterrupted power with redundant heavy-duty industrial backup generators</span>
+                <span>24-hour power supply ensuring continuous air conditioning and comfort</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-stone-200">
                 <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />
-                <span>Dedicated on-site security guards, electronic card access &amp; continuous CCTV</span>
+                <span>Dedicated 24-hour on-site security personnel</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-stone-200">
                 <CheckCircle2 className="w-4 h-4 text-[#C5A880] shrink-0" />
-                <span>Fast fibre internet WiFi across all suites, rooms, restaurant, and public areas</span>
+                <span>Free Wi-Fi across all suites, rooms, restaurant, and public areas</span>
               </div>
             </div>
           </div>
@@ -96,10 +96,10 @@ export default function AboutPage() {
               <Zap className="w-6 h-6" />
             </div>
             <h3 className="font-serif text-xl font-bold text-white">
-              24/7 Guaranteed Power
+              24-Hour Power Supply
             </h3>
             <p className="text-xs sm:text-sm text-stone-400 leading-relaxed">
-              Uninterrupted clean electrical infrastructure with heavy industrial backup generators to ensure non-stop air conditioning, hot water, and electronic charging.
+              Continuous clean electrical supply to ensure uninterrupted air conditioning, hot water, and electronic charging.
             </p>
           </div>
 
@@ -111,7 +111,7 @@ export default function AboutPage() {
               Safe &amp; Protected Premises
             </h3>
             <p className="text-xs sm:text-sm text-stone-400 leading-relaxed">
-              Around-the-clock trained security personnel, secure access-controlled entries, and continuous CCTV coverage across hotel grounds.
+              Around-the-clock trained security personnel on-site to ensure a safe, peaceful stay across hotel grounds.
             </p>
           </div>
 

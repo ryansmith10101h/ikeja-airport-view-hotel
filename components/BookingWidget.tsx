@@ -39,7 +39,7 @@ export default function BookingWidget() {
         </div>
         <div className="flex items-center gap-1.5 text-stone-300 text-[11px]">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Instant Booking Request Guarantee</span>
+          <span>Direct Booking Request</span>
         </div>
       </div>
 

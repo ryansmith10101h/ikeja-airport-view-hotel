@@ -59,7 +59,7 @@ function BookingConfirmationContent() {
           </div>
           <div className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-950/60 px-3 py-1.5 rounded-full border border-emerald-500/20 font-medium">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Guaranteed Direct Reservation</span>
+            <span>Direct Reservation Request</span>
           </div>
         </div>
 
@@ -74,7 +74,7 @@ function BookingConfirmationContent() {
           <div className="space-y-1 sm:text-right">
             <div className="text-stone-400 font-medium">24/7 Front Desk Hotline</div>
             <div className="text-white font-semibold">{HOTEL_INFO.phone}</div>
-            <div className="text-emerald-400">24/7 Power &amp; Guest Concierge</div>
+            <div className="text-emerald-400">24-hour power supply &amp; Guest Front Desk</div>
           </div>
         </div>
 

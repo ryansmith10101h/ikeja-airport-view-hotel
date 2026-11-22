@@ -11,6 +11,16 @@ interface ReviewCarouselProps {
 export default function ReviewCarousel({ reviews }: ReviewCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  if (!reviews || reviews.length === 0) {
+    return (
+      <div className="text-center p-8 sm:p-12 rounded-3xl bg-[#12161f]/60 border border-white/10 max-w-2xl mx-auto space-y-2">
+        <p className="text-stone-300 text-sm font-medium">
+          Guest reviews coming soon
+        </p>
+      </div>
+    );
+  }
+
   const prev = () => {
     setCurrentIndex((prevIndex) => (prevIndex === 0 ? reviews.length - 1 : prevIndex - 1));
   };
@@ -33,7 +43,7 @@ export default function ReviewCarousel({ reviews }: ReviewCarouselProps) {
               <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />
             ))}
             <span className="ml-2 text-xs font-semibold text-brand-300">
-              Verified 5.0 Stay
+              Guest Review
             </span>
           </div>
 

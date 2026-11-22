@@ -16,23 +16,23 @@ export const metadata: Metadata = {
 export default function AirportTransitPage() {
   const transitFeatures = [
     {
-      title: "Fast Airport Transfer Access",
-      desc: "Reach MMIA International & MMA2 Domestic Terminals in 10-15 minutes via Awolowo Way & Airport Road without cross-city gridlock.",
+      title: "Airport Proximity",
+      desc: "About 1 km from the local airport and 3 km from the international airport for convenient departures and arrivals.",
       icon: <Plane className="w-5 h-5 text-[#C5A880]" />,
     },
     {
       title: "Flexible Day-Use & Short Stays",
-      desc: "Perfect for long flight connections or day layovers requiring a comfortable bed, hot shower, and work desk without a full overnight charge.",
+      desc: "Perfect for long flight connections or day layovers requiring a comfortable bed, hot shower, and work desk.",
       icon: <Clock className="w-5 h-5 text-cyan-400" />,
     },
     {
       title: "Luggage Storage & Power Showers",
-      desc: "Sound-insulated rooms, high-pressure hot rainfall showers, clean fresh towels, and 24/7 uninterrupted power backup.",
+      desc: "Comfortable rooms, high-pressure hot rainfall showers, clean fresh towels, and 24-hour power supply.",
       icon: <ShieldCheck className="w-5 h-5 text-emerald-400" />,
     },
     {
-      title: "High-Speed Fibre WiFi (24/7)",
-      desc: "Stay fully connected with uninterrupted internet to manage work, boarding passes, remote meetings, and communications.",
+      title: "Free Wi-Fi",
+      desc: "Stay fully connected with complimentary internet to manage work, boarding passes, and communications.",
       icon: <Zap className="w-5 h-5 text-amber-400" />,
     },
   ];
@@ -51,7 +51,7 @@ export default function AirportTransitPage() {
         </h1>
 
         <p className="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-          Located at 6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos — offering rapid airport connectivity with the comforts of a serene serviced apartment hotel.
+          Located at 6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos — about 1 km from the local airport and 3 km from the international airport.
         </p>
       </section>
 
@@ -98,7 +98,7 @@ export default function AirportTransitPage() {
             Need a Room or Airport Assistance?
           </h3>
           <p className="text-sm text-stone-300 max-w-lg mx-auto leading-relaxed">
-            Our front desk is available 24/7. Message us on WhatsApp or reserve your room online for instant confirmation.
+            Our 24-hour front desk is available to assist. Message us on WhatsApp or submit a booking request. Airport shuttle available on request (fee applies).
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">

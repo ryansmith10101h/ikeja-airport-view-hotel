@@ -1,12 +1,12 @@
 import React from "react";
 import { Metadata } from "next";
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
-  MessageSquare, 
-  Clock, 
-  Plane, 
+import {
+  MapPin,
+  Phone,
+  Mail,
+  MessageSquare,
+  Clock,
+  Plane,
   Navigation,
   ExternalLink,
   Building2
@@ -65,10 +65,20 @@ export default function ContactPage() {
                 <Phone className="w-4 h-4" />
                 <span>Telephone Contact</span>
               </div>
-              <div className="space-y-1 text-sm">
+              <div className="space-y-1.5 text-sm">
                 <div>
                   <a href={`tel:${HOTEL_INFO.phone}`} className="text-white hover:text-[#d4bc96] transition-colors font-medium">
-                    {HOTEL_INFO.phone} (Front Desk &amp; Reservations)
+                    {HOTEL_INFO.phone} (Front Desk &amp; WhatsApp)
+                  </a>
+                </div>
+                <div>
+                  <a href="tel:08010999921" className="text-stone-300 hover:text-white transition-colors">
+                    0801 099 9921
+                  </a>
+                </div>
+                <div>
+                  <a href="tel:08010999922" className="text-stone-300 hover:text-white transition-colors">
+                    0801 099 9922
                   </a>
                 </div>
               </div>
@@ -101,8 +111,7 @@ export default function ContactPage() {
                 <span>Email Enquiries</span>
               </div>
               <div className="text-stone-300 space-y-1">
-                <div>Reservations: <a href={`mailto:${HOTEL_INFO.email}`} className="text-white underline">{HOTEL_INFO.email}</a></div>
-                <div>General: <a href={`mailto:${HOTEL_INFO.frontDeskEmail}`} className="text-white underline">{HOTEL_INFO.frontDeskEmail}</a></div>
+                <div>Email: <a href="mailto:ikejaairportview@gmail.com" className="text-white underline">ikejaairportview@gmail.com</a></div>
               </div>
             </div>
           </div>
@@ -135,7 +144,7 @@ export default function ContactPage() {
         <div className="w-full h-96 rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative bg-[#0e121a]">
           <iframe
             title="Ikeja Airport View Location Map"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.388828623447!2d3.3395!3d6.5964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b922a45486ab9%3A0x8e87858c89c8a957!2sOlaide%20Tomori%20St%2C%20Ikeja%20101233%2C%20Ikeja%2C%20Lagos!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng"
+            src="https://maps.google.com/maps?q=6+Olaide+Tomori+Street,+Off+Medical+Road,+Ikeja,+Lagos,+Nigeria&t=&z=16&ie=UTF8&iwloc=&output=embed"
             width="100%"
             height="100%"
             style={{ border: 0 }}

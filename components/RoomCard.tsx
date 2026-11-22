@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Users, Maximize2, Bed, Plane, ArrowRight, Building2 } from "lucide-react";
 import { Room } from "@/lib/types";
-import { formatNaira, formatUSD } from "@/lib/utils";
+import { formatNaira } from "@/lib/utils";
 
 interface RoomCardProps {
   room: Room;
@@ -95,20 +95,14 @@ export default function RoomCard({ room, priority = false }: RoomCardProps) {
         {/* Pricing & Actions */}
         <div className="pt-4 border-t border-white/10 flex items-end justify-between gap-3">
           <div>
-            <div className="text-[11px] text-stone-400">Rate per night</div>
+            <div className="text-[11px] text-stone-400">Nightly Rate</div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-xl sm:text-2xl font-bold text-[#d4bc96] font-serif">
-                {formatNaira(room.pricePerNight)}
+              <span className="text-base sm:text-lg font-bold text-[#d4bc96] font-serif">
+                Rate on request
               </span>
-              <span className="text-xs text-stone-400">/ night</span>
             </div>
-            {room.originalPrice && (
-              <div className="text-[11px] text-stone-500 line-through">
-                {formatNaira(room.originalPrice)}
-              </div>
-            )}
             <div className="text-[10px] text-stone-400">
-              ~{formatUSD(room.priceUsd)} USD
+              Sample rate: {formatNaira(room.pricePerNight)} / night
             </div>
           </div>
 

@@ -31,7 +31,7 @@ export default function PrivacyPage() {
         <section className="space-y-2">
           <h2 className="font-serif font-bold text-white text-base">3. Contact Us</h2>
           <p>
-            For any data privacy inquiries, you can reach our team at <span className="text-[#d4bc96] font-medium">reservations@ikejaairportview.com</span>.
+            For any data privacy inquiries, you can reach our team at <span className="text-[#d4bc96] font-medium">ikejaairportview@gmail.com</span>.
           </p>
         </section>
       </div>

@@ -19,7 +19,7 @@ import {
   Building2
 } from "lucide-react";
 import { ROOMS_DATA, HOTEL_INFO } from "@/lib/data/hotel-data";
-import { formatNaira, formatUSD, calculateNights, getWhatsAppLink } from "@/lib/utils";
+import { formatNaira, calculateNights, getWhatsAppLink } from "@/lib/utils";
 
 function BookContent() {
   const searchParams = useSearchParams();
@@ -63,7 +63,6 @@ function BookContent() {
   const selectedRoom = ROOMS_DATA.find((r) => r.id === selectedRoomId) || ROOMS_DATA[0];
   const totalNights = calculateNights(checkInDate, checkOutDate);
   const totalRoomAmount = selectedRoom.pricePerNight * totalNights;
-  const totalAmountUsd = selectedRoom.priceUsd * totalNights;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -243,10 +242,10 @@ function BookContent() {
                     </div>
 
                     <div className="sm:text-right shrink-0">
-                      <div className="text-sm sm:text-base font-bold text-[#d4bc96] font-serif">
-                        {formatNaira(room.pricePerNight)}
+                      <div className="text-xs sm:text-sm font-bold text-[#d4bc96] font-serif">
+                        Rate on request
                       </div>
-                      <div className="text-[10px] text-stone-400">/ night (~${room.priceUsd})</div>
+                      <div className="text-[10px] text-stone-400">Sample: {formatNaira(room.pricePerNight)} / night</div>
                     </div>
                   </div>
                 );
@@ -381,7 +380,7 @@ function BookContent() {
               <div className="text-xs text-stone-400">Selected Room / Suite</div>
               <div className="text-base font-bold text-white">{selectedRoom.name}</div>
               <div className="text-xs text-[#d4bc96]">
-                {formatNaira(selectedRoom.pricePerNight)} &times; {totalNights} Night{totalNights > 1 ? "s" : ""}
+                Rate on request • {totalNights} Night{totalNights > 1 ? "s" : ""} (Sample: {formatNaira(totalRoomAmount)})
               </div>
             </div>
 
@@ -389,10 +388,10 @@ function BookContent() {
             <div className="space-y-2 pt-4 border-t border-white/10 text-xs text-stone-300">
               <div className="flex justify-between">
                 <span>Room Charges ({totalNights} night{totalNights > 1 ? "s" : ""})</span>
-                <span className="font-semibold text-white">{formatNaira(totalRoomAmount)}</span>
+                <span className="font-semibold text-white">Rate on request</span>
               </div>
               <div className="flex justify-between text-emerald-400">
-                <span>24/7 Power &amp; High-Speed WiFi</span>
+                <span>24-Hour Power Supply &amp; Free Wi-Fi</span>
                 <span className="font-semibold">Included</span>
               </div>
               <div className="flex justify-between">
@@ -404,13 +403,13 @@ function BookContent() {
             {/* Total Estimated Price */}
             <div className="pt-4 border-t border-white/10 space-y-1">
               <div className="flex items-baseline justify-between">
-                <span className="text-sm font-semibold text-stone-200">Total Rate</span>
-                <span className="font-serif text-2xl font-bold text-[#d4bc96]">
-                  {formatNaira(totalRoomAmount)}
+                <span className="text-sm font-semibold text-stone-200">Rate Status</span>
+                <span className="font-serif text-lg font-bold text-[#d4bc96]">
+                  Rate on request
                 </span>
               </div>
               <div className="text-[11px] text-stone-400 text-right">
-                Approx. {formatUSD(totalAmountUsd)} USD
+                Sample total: {formatNaira(totalRoomAmount)} (to be confirmed)
               </div>
             </div>
 

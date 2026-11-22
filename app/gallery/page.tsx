@@ -34,9 +34,9 @@ export default function GalleryPage() {
       src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
     },
     {
-      title: "Open-Air Rooftop Terrace Sunset View",
+      title: "Rooftop Bar & Lounge (7th Floor) with Airport Views",
       category: "Dining & Rooftop",
-      src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+      src: "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=1200&q=80",
     },
     {
       title: "Authentic Smoked Party Jollof & Grilled Chicken",
@@ -49,9 +49,9 @@ export default function GalleryPage() {
       src: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80",
     },
     {
-      title: "Executive Meeting & Presentation Room",
+      title: "24-Hour Front Desk & Lobby Area",
       category: "Facilities",
-      src: "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1200&q=80",
+      src: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=1200&q=80",
     },
     {
       title: "Clean Marble En-Suite Bathroom with Hot Rain Shower",

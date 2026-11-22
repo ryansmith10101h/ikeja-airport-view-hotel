@@ -49,7 +49,7 @@ export default function Footer() {
             <div className="flex flex-wrap gap-2 pt-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#12161f] border border-white/10 text-xs text-[#d4bc96]">
                 <Zap className="w-3 h-3 text-amber-400" />
-                <span>24/7 Power</span>
+                <span>24-Hour Power</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#12161f] border border-white/10 text-xs text-[#d4bc96]">
                 <ShieldCheck className="w-3 h-3 text-emerald-400" />
@@ -113,18 +113,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/meetings-events" className="hover:text-[#d4bc96] transition-colors">
-                  Meetings &amp; Small Events
-                </Link>
-              </li>
-              <li>
                 <Link href="/gallery" className="hover:text-[#d4bc96] transition-colors">
                   Photo Gallery
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin" className="hover:text-[#d4bc96] transition-colors text-stone-500">
-                  Staff / Admin Portal
                 </Link>
               </li>
             </ul>
@@ -175,8 +165,13 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
-          <div>
-            &copy; {currentYear} {HOTEL_INFO.name}. All Rights Reserved. Ikeja, Lagos, Nigeria.
+          <div className="space-y-1">
+            <div>
+              &copy; {currentYear} {HOTEL_INFO.name}. All Rights Reserved. Ikeja, Lagos, Nigeria.
+            </div>
+            <div className="text-[11px] text-stone-500 italic">
+              Demo concept. Content and rates to be confirmed with the hotel.
+            </div>
           </div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-stone-300 transition-colors">Privacy Policy</Link>

@@ -1,30 +1,30 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  Building2, 
-  ShieldCheck, 
-  Zap, 
-  Wifi, 
-  Clock, 
-  MapPin, 
-  Phone, 
-  MessageSquare, 
-  ArrowRight, 
-  Sparkles, 
-  CheckCircle2, 
-  Compass, 
-  Utensils, 
+import {
+  Building2,
+  ShieldCheck,
+  Zap,
+  Wifi,
+  Clock,
+  MapPin,
+  Phone,
+  MessageSquare,
+  ArrowRight,
+  Sparkles,
+  CheckCircle2,
+  Compass,
+  Utensils,
   Plane,
   ChevronDown,
   Home,
   Coffee,
-  Sun
+  Sun,
+  Car
 } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
 import RoomCard from "@/components/RoomCard";
-import ReviewCarousel from "@/components/ReviewCarousel";
-import { HOTEL_INFO, ROOMS_DATA, REVIEWS_DATA, FAQS_DATA, MENU_ITEMS, AMENITIES_LIST } from "@/lib/data/hotel-data";
+import { HOTEL_INFO, ROOMS_DATA, FAQS_DATA, MENU_ITEMS, AMENITIES_LIST } from "@/lib/data/hotel-data";
 import { getWhatsAppLink } from "@/lib/utils";
 
 export default function HomePage() {
@@ -33,22 +33,16 @@ export default function HomePage() {
 
   const proximityHighlights = [
     {
-      title: "Murtala Muhammed Airport (MMIA & MMA2)",
-      distance: "Convenient Drive",
-      desc: "Avoid stressful cross-city traffic with fast airport connectivity for early morning or late-night flights.",
+      title: "Murtala Muhammed Airport (Local & International)",
+      distance: "1 km / 3 km",
+      desc: "About 1 km from the local airport and 3 km from the international airport.",
       icon: <Plane className="w-5 h-5 text-[#C5A880]" />,
     },
     {
-      title: "Ikeja Business District & Computer Village",
-      distance: "Walking Distance",
-      desc: "Located off Medical Road, enjoy immediate walking proximity to major tech and commercial centers.",
+      title: "Computer Village",
+      distance: "About 5 to 8 minutes' walk",
+      desc: "Located off Medical Road, enjoy immediate walking proximity to major commercial and tech centers.",
       icon: <Building2 className="w-5 h-5 text-[#C5A880]" />,
-    },
-    {
-      title: "Ikeja GRA & Ikeja City Mall (ICM)",
-      distance: "5-8 Minutes",
-      desc: "Quick access to upscale dining, cinema, retail shopping, and corporate headquarters in Ikeja GRA.",
-      icon: <Compass className="w-5 h-5 text-[#C5A880]" />,
     },
   ];
 
@@ -132,7 +126,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {proximityHighlights.map((item, idx) => (
               <div
                 key={idx}
@@ -211,14 +205,14 @@ export default function HomePage() {
               >
                 <div className="flex items-center justify-between">
                   <div className="w-10 h-10 rounded-xl bg-[#0e121a] border border-white/10 flex items-center justify-center text-[#C5A880]">
-                    {item.icon === "Plane" && <Plane className="w-5 h-5" />}
-                    {item.icon === "Zap" && <Zap className="w-5 h-5 text-amber-400" />}
-                    {item.icon === "ShieldCheck" && <ShieldCheck className="w-5 h-5 text-emerald-400" />}
-                    {item.icon === "Wifi" && <Wifi className="w-5 h-5 text-blue-400" />}
-                    {item.icon === "Utensils" && <Utensils className="w-5 h-5 text-rose-400" />}
-                    {item.icon === "VolumeX" && <ShieldCheck className="w-5 h-5 text-purple-400" />}
-                    {item.icon === "Home" && <Home className="w-5 h-5 text-[#C5A880]" />}
+                    {item.icon === "Coffee" && <Coffee className="w-5 h-5 text-[#C5A880]" />}
+                    {item.icon === "Car" && <Car className="w-5 h-5 text-[#C5A880]" />}
+                    {item.icon === "Plane" && <Plane className="w-5 h-5 text-[#C5A880]" />}
                     {item.icon === "Clock" && <Clock className="w-5 h-5 text-cyan-400" />}
+                    {item.icon === "Sparkles" && <Sparkles className="w-5 h-5 text-amber-400" />}
+                    {item.icon === "Wifi" && <Wifi className="w-5 h-5 text-blue-400" />}
+                    {item.icon === "Sun" && <Sun className="w-5 h-5 text-amber-400" />}
+                    {item.icon === "Utensils" && <Utensils className="w-5 h-5 text-rose-400" />}
                   </div>
                   {item.badge && (
                     <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-white/5 text-[#d4bc96]">
@@ -250,25 +244,25 @@ export default function HomePage() {
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
-                Relax Above the City Buzz
+                Rooftop Bar &amp; Lounge (7th Floor)
               </h2>
 
               <p className="text-sm text-stone-300 leading-relaxed">
-                Unwind on our open-air rooftop terrace after a busy day in Ikeja or a long flight into Lagos. Enjoy cool evening breezes, refreshing drinks, signature Chapman mocktails, and a calm atmosphere with panoramic views over the surrounding urban skyline.
+                Located on the 7th floor, enjoy our rooftop bar and lounge with elevated views over the local airport corridor. Relax with cool evening breezes, refreshing drinks, and a calm, welcoming atmosphere.
               </p>
 
               <div className="space-y-2 pt-1 text-xs text-stone-300">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
-                  <span>Open-air seating with comfortable lounge arrangements</span>
+                  <span>Views overlooking the local airport</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
-                  <span>Chilled beverages, freshly grilled snacks, and cocktails</span>
+                  <span>Chilled beverages, cocktails, and light bites</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
-                  <span>Ideal setting for intimate conversations &amp; quiet evenings</span>
+                  <span>Relaxing 7th-floor open-air terrace seating</span>
                 </div>
               </div>
 
@@ -292,8 +286,8 @@ export default function HomePage() {
 
             <div className="lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl border border-white/10">
               <Image
-                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"
-                alt="Rooftop terrace and lounge at Ikeja Airport View"
+                src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80"
+                alt="Rooftop bar and lounge on 7th floor overlooking local airport"
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-700"
               />
@@ -308,13 +302,13 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <span className="text-xs uppercase font-bold tracking-widest text-[#C5A880]">
-            Restaurant &amp; In-Room Dining
+            Sample menu
           </span>
           <h2 className="font-serif text-3xl font-bold text-white">
-            Freshly Prepared Meals
+            Restaurant &amp; In-Room Dining
           </h2>
           <p className="text-stone-300 text-sm">
-            Enjoy delicious Nigerian heritage dishes, breakfast classics, pepper soups, and light bites prepared freshly to order.
+            Sample menu — dishes freshly prepared to order. Content and rates to be confirmed with the hotel.
           </p>
         </div>
 
@@ -336,6 +330,7 @@ export default function HomePage() {
                   </div>
                 )}
                 <div className="space-y-1">
+                  <div className="text-[10px] uppercase font-bold text-[#C5A880] tracking-wider">Sample menu</div>
                   <h3 className="font-serif text-base font-bold text-white">{item.name}</h3>
                   <p className="text-xs text-stone-400 leading-relaxed">{item.description}</p>
                 </div>
@@ -346,19 +341,20 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 7. GUEST TESTIMONIALS */}
+      {/* 7. GUEST REVIEWS */}
       {/* ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="text-center space-y-2">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-center">
+        <div className="p-8 sm:p-12 rounded-3xl bg-[#12161f]/60 border border-white/10 max-w-2xl mx-auto space-y-2">
           <span className="text-xs uppercase font-bold tracking-widest text-[#C5A880]">
             Guest Feedback
           </span>
-          <h2 className="font-serif text-3xl font-bold text-white">
-            What Our Guests Say
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+            Guest Reviews
           </h2>
+          <p className="text-stone-300 text-sm font-medium">
+            Guest reviews coming soon
+          </p>
         </div>
-
-        <ReviewCarousel reviews={REVIEWS_DATA} />
       </section>
 
       {/* ========================================================================= */}
@@ -401,7 +397,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 h-72 rounded-2xl overflow-hidden border border-white/10 shadow-lg relative bg-[#0e121a]">
               <iframe
                 title="Ikeja Airport View Location Map"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.388828623447!2d3.3395!3d6.5964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b922a45486ab9%3A0x8e87858c89c8a957!2sOlaide%20Tomori%20St%2C%20Ikeja%20101233%2C%20Ikeja%2C%20Lagos!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng"
+                src="https://maps.google.com/maps?q=6+Olaide+Tomori+Street,+Off+Medical+Road,+Ikeja,+Lagos,+Nigeria&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -425,7 +421,7 @@ export default function HomePage() {
               Book Your Stay in Ikeja Today
             </h2>
             <p className="text-[#12161f]/90 text-sm sm:text-base font-medium">
-              Enjoy peaceful rooms, serviced apartments, 24/7 power, and rapid airport connectivity.
+              Enjoy peaceful rooms, serviced apartments, 24-hour power supply, and rapid airport connectivity.
             </p>
           </div>
 

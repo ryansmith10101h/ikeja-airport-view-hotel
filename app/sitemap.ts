@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { ROOMS_DATA } from "@/lib/data/hotel-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ikejaairportview.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ikeja-airport-view-hotel.vercel.app";
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -28,12 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/meetings-events`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
     },
     {
       url: `${baseUrl}/gallery`,

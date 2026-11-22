@@ -43,6 +43,12 @@ export default function AdminDashboardPage() {
   const fetchData = async () => {
     setIsLoading(true);
     try {
+      const authRes = await fetch("/api/admin/auth");
+      if (!authRes.ok) {
+        router.push("/admin/login");
+        return;
+      }
+
       const [bookingsRes, enquiriesRes] = await Promise.all([
         fetch("/api/bookings"),
         fetch("/api/enquiries"),

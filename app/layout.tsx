@@ -19,13 +19,12 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ikejaairportview.com"),
   title: {
     default: "Ikeja Airport View Apartment Hotel | Comfortable Stay in Ikeja, Lagos",
     template: "%s | Ikeja Airport View Apartment Hotel",
   },
   description:
-    "Comfortable accommodation with the convenience of Ikeja and airport access. Located at 6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos. Serviced apartments, 24/7 power, high-speed WiFi, and dining.",
+    "Comfortable accommodation with the convenience of Ikeja and airport access. Located at 6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos. Serviced apartments, 24-hour power supply, free Wi-Fi, and dining.",
   keywords: [
     "Ikeja Airport View Apartment Hotel",
     "Hotels in Ikeja Lagos",
@@ -34,8 +33,6 @@ export const metadata: Metadata = {
     "Hotels off Medical Road Ikeja",
     "Accommodation near MMIA Lagos",
     "Short let apartment Ikeja",
-    "Ikeja budget luxury hotel",
-    "24/7 power hotel Lagos",
     "Transit hotel Ikeja",
   ],
   authors: [{ name: "Ikeja Airport View Apartment Hotel Ltd" }],
@@ -44,10 +41,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_NG",
-    url: "https://ikejaairportview.com",
     title: "Ikeja Airport View Apartment Hotel | Ikeja, Lagos",
     description:
-      "Comfortable accommodation with the convenience of Ikeja and airport access. 24/7 power, serviced apartments, and warm Nigerian hospitality.",
+      "Comfortable accommodation with the convenience of Ikeja and airport access. 24-hour power supply, serviced apartments, and warm Nigerian hospitality.",
     siteName: "Ikeja Airport View Apartment Hotel",
     images: [
       {
@@ -64,12 +60,18 @@ export const metadata: Metadata = {
     description: "Comfortable accommodation with the convenience of Ikeja and airport access.",
     images: ["https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80"],
   },
-  alternates: {
-    canonical: "https://ikejaairportview.com",
-  },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+      "max-video-preview": -1,
+      "max-image-preview": "none",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -97,7 +99,6 @@ export default function RootLayout({
       latitude: HOTEL_INFO.coordinates.lat,
       longitude: HOTEL_INFO.coordinates.lng,
     },
-    url: "https://ikejaairportview.com",
     telephone: HOTEL_INFO.phone,
     priceRange: "₦55,000 - ₦140,000",
     checkinTime: "14:00",

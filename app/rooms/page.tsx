@@ -26,7 +26,7 @@ export default function RoomsPage() {
         </h1>
 
         <p className="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-          Every room is appointed with comfortable bedding, 24/7 uninterrupted power, high-speed fibre internet, sound insulation, and dedicated on-site security.
+          Every room is appointed with comfortable bedding, 24-hour power supply, free Wi-Fi, and dedicated on-site security.
         </p>
 
         {/* Quick Search Widget */}
@@ -60,10 +60,10 @@ export default function RoomsPage() {
           <div className="space-y-1 sm:border-x sm:border-white/10 sm:px-4">
             <div className="flex items-center justify-center gap-2 text-emerald-400 font-bold text-sm">
               <Zap className="w-4 h-4" />
-              <span>24/7 Guaranteed Power</span>
+              <span>24-Hour Power Supply</span>
             </div>
             <p className="text-xs text-stone-400">
-              Constant clean electricity with heavy industrial generator backup.
+              Continuous clean electricity to ensure your comfort around the clock.
             </p>
           </div>
 

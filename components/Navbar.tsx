@@ -44,7 +44,6 @@ export default function Navbar() {
     { name: "Rooms & Apartments", href: "/rooms" },
     { name: "Airport & Location", href: "/airport-transit" },
     { name: "Dining & Lounge", href: "/dining" },
-    { name: "Meetings & Events", href: "/meetings-events" },
     { name: "Gallery", href: "/gallery" },
     { name: "Contact", href: "/contact" },
   ];
@@ -61,7 +60,7 @@ export default function Navbar() {
             </span>
             <span className="hidden md:flex items-center gap-1.5 text-emerald-400 font-medium">
               <Zap className="w-3.5 h-3.5" />
-              <span>24/7 Power</span>
+              <span>24-Hour Power Supply</span>
             </span>
             <span className="hidden sm:flex items-center gap-1.5 text-stone-300">
               <Plane className="w-3.5 h-3.5 text-[#C5A880]" />

@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import { HOTEL_INFO } from "@/lib/data/hotel-data";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -113,7 +114,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${jakarta.variable} ${playfair.variable} scroll-smooth`}>
+    <html lang="en" className={`${jakarta.variable} ${playfair.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -121,10 +122,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased min-h-screen flex flex-col bg-[#0b0e14] text-stone-100">
-        <Navbar />
-        <main className="flex-grow pb-16 lg:pb-0">{children}</main>
-        <Footer />
-        <StickyMobileCTA />
+        <SmoothScrollProvider>
+          <Navbar />
+          <main className="flex-grow pb-16 lg:pb-0">{children}</main>
+          <Footer />
+          <StickyMobileCTA />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

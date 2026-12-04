@@ -23,6 +23,7 @@ import {
   Car
 } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
+import CinematicScrollHero from "@/components/CinematicScrollHero";
 import RoomCard from "@/components/RoomCard";
 import { HOTEL_INFO, ROOMS_DATA, FAQS_DATA, MENU_ITEMS, AMENITIES_LIST } from "@/lib/data/hotel-data";
 import { getWhatsAppLink } from "@/lib/utils";
@@ -47,67 +48,48 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="space-y-20 sm:space-y-28">
+    <div>
       {/* ========================================================================= */}
-      {/* 1. HERO SECTION */}
+      {/* 1. CINEMATIC 3D SCROLL-DRIVEN HERO SHOWCASE */}
       {/* ========================================================================= */}
-      <section className="relative min-h-[92vh] flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Full-width Premium Hotel Photography Background */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85"
-            alt="Ikeja Airport View Apartment Hotel Lagos"
-            fill
-            priority
-            className="object-cover object-center brightness-[0.38]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/60 to-[#0b0e14]/40" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#0b0e14]/30 to-[#0b0e14]" />
-        </div>
+      <CinematicScrollHero />
 
-        {/* Hero Content Container */}
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8">
-          {/* Subtle Location Tag */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#12161f]/85 border border-[#C5A880]/30 text-[#d4bc96] text-xs sm:text-sm font-medium backdrop-blur-md shadow-md animate-fade-in">
-            <MapPin className="w-4 h-4 text-[#C5A880]" />
-            <span>6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos</span>
+      <div className="space-y-20 sm:space-y-28 pt-14 sm:pt-20">
+        {/* ========================================================================= */}
+        {/* 1B. DIRECT BOOKING & AVAILABILITY SEARCH */}
+        {/* ========================================================================= */}
+        <section id="booking-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12161f]/85 border border-[#C5A880]/30 text-[#d4bc96] text-xs font-medium">
+                <MapPin className="w-3.5 h-3.5 text-[#C5A880]" />
+                <span>6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos</span>
+              </div>
+              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-white">
+                Check Availability &amp; Reserve Your Stay
+              </h2>
+              <p className="text-stone-300 text-sm max-w-2xl">
+                Comfortable accommodation with the convenience of Ikeja and effortless airport access.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/book"
+                className="bg-gradient-to-r from-[#C5A880] to-[#b39164] hover:from-[#d4bc96] hover:to-[#c5a880] text-[#12161f] font-bold px-6 py-3 rounded-full text-xs sm:text-sm shadow-lg hover:scale-105 transition-all"
+              >
+                BOOK A ROOM
+              </Link>
+              <Link
+                href="/rooms"
+                className="bg-[#1a202c]/80 hover:bg-[#252d3d] text-stone-200 border border-white/15 font-semibold px-6 py-3 rounded-full text-xs sm:text-sm transition-colors"
+              >
+                EXPLORE ROOMS
+              </Link>
+            </div>
           </div>
 
-          {/* Headline communicating comfort + location */}
-          <div className="space-y-4">
-            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.18]">
-              Your Comfortable Stay in the <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e8d7be] via-[#d4bc96] to-[#C5A880]">
-                Heart of Ikeja.
-              </span>
-            </h1>
-            <p className="text-stone-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed font-normal">
-              Comfortable accommodation with the convenience of Ikeja and effortless airport access. Designed for business executives, tourists, families, and short-stay travellers seeking a restful home-away-from-home.
-            </p>
-          </div>
-
-          {/* Primary & Secondary Action CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-            <Link
-              href="/book"
-              className="bg-gradient-to-r from-[#C5A880] to-[#b39164] hover:from-[#d4bc96] hover:to-[#c5a880] text-[#12161f] font-bold px-8 py-3.5 rounded-full text-sm sm:text-base shadow-lg hover:scale-105 transition-all"
-            >
-              BOOK A ROOM
-            </Link>
-            <Link
-              href="/rooms"
-              className="bg-[#1a202c]/80 hover:bg-[#252d3d] text-stone-200 border border-white/15 font-semibold px-7 py-3.5 rounded-full text-sm sm:text-base transition-colors"
-            >
-              EXPLORE ROOMS
-            </Link>
-          </div>
-
-          {/* Compact Booking / Search Panel */}
-          <div className="pt-6">
-            <BookingWidget />
-          </div>
-        </div>
-      </section>
+          <BookingWidget />
+        </section>
 
       {/* ========================================================================= */}
       {/* 2. "STAY CLOSE TO WHAT MATTERS" (ACCESSIBILITY & LOCATION) */}
@@ -442,6 +424,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

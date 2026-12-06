@@ -15,18 +15,18 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { 
-      roomId, 
-      guestName, 
-      guestEmail, 
-      guestPhone, 
-      checkInDate, 
-      checkOutDate, 
-      guestsCount, 
-      airportPickup, 
-      flightNumber, 
-      arrivalTime, 
-      specialRequests 
+    const {
+      roomId,
+      guestName,
+      guestEmail,
+      guestPhone,
+      checkInDate,
+      checkOutDate,
+      guestsCount,
+      airportPickup,
+      flightNumber,
+      arrivalTime,
+      specialRequests
     } = body;
 
     // Validation
@@ -36,7 +36,8 @@ export async function POST(req: NextRequest) {
 
     const room = ROOMS_DATA.find((r) => r.id === roomId) || ROOMS_DATA[0];
     const totalNights = calculateNights(checkInDate, checkOutDate);
-    const roomPriceTotal = room.pricePerNight * totalNights;
+    const nightlyRate = room.pricePerNight ?? 0;
+    const roomPriceTotal = nightlyRate * totalNights;
     const totalAmount = roomPriceTotal;
     const referenceNumber = generateBookingReference();
 

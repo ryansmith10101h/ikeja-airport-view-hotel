@@ -24,8 +24,10 @@ import {
 } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
 import CinematicScrollHero from "@/components/CinematicScrollHero";
+import HotelImage from "@/components/HotelImage";
 import RoomCard from "@/components/RoomCard";
 import { HOTEL_INFO, ROOMS_DATA, FAQS_DATA, MENU_ITEMS, AMENITIES_LIST } from "@/lib/data/hotel-data";
+import { HOTEL_IMAGES } from "@/lib/hotelMedia";
 import { getWhatsAppLink } from "@/lib/utils";
 
 export default function HomePage() {
@@ -35,14 +37,14 @@ export default function HomePage() {
   const proximityHighlights = [
     {
       title: "Murtala Muhammed Airport (Local & International)",
-      distance: "1 km / 3 km",
-      desc: "About 1 km from the local airport and 3 km from the international airport.",
+      distance: "~1 km Local / ~3 km International",
+      desc: "Located approx. 1 km from the Local Airport and 3 km from Murtala Muhammed International Airport.",
       icon: <Plane className="w-5 h-5 text-[#C5A880]" />,
     },
     {
-      title: "Computer Village",
-      distance: "About 5 to 8 minutes' walk",
-      desc: "Located off Medical Road, enjoy immediate walking proximity to major commercial and tech centers.",
+      title: "Computer Village & Ikeja Train Station",
+      distance: "Minutes Away",
+      desc: "Close to Computer Village and Ikeja Train Station for fast access across Lagos commercial districts.",
       icon: <Building2 className="w-5 h-5 text-[#C5A880]" />,
     },
   ];
@@ -63,13 +65,13 @@ export default function HomePage() {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12161f]/85 border border-[#C5A880]/30 text-[#d4bc96] text-xs font-medium">
                 <MapPin className="w-3.5 h-3.5 text-[#C5A880]" />
-                <span>6 Olaide Tomori Street, Off Medical Road, Ikeja, Lagos</span>
+                <span>{HOTEL_INFO.address}</span>
               </div>
               <h2 className="font-serif text-2xl sm:text-4xl font-bold text-white">
                 Check Availability &amp; Reserve Your Stay
               </h2>
               <p className="text-stone-300 text-sm max-w-2xl">
-                Comfortable accommodation with the convenience of Ikeja and effortless airport access.
+                {HOTEL_INFO.proximityNote}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -195,6 +197,7 @@ export default function HomePage() {
                     {item.icon === "Wifi" && <Wifi className="w-5 h-5 text-blue-400" />}
                     {item.icon === "Sun" && <Sun className="w-5 h-5 text-amber-400" />}
                     {item.icon === "Utensils" && <Utensils className="w-5 h-5 text-rose-400" />}
+                    {item.icon === "Building2" && <Building2 className="w-5 h-5 text-[#C5A880]" />}
                   </div>
                   {item.badge && (
                     <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-white/5 text-[#d4bc96]">
@@ -214,37 +217,37 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 5. ROOFTOP EXPERIENCE */}
+      {/* 5. ROOFTOP LOUNGE & CONFERENCE CENTRE */}
       {/* ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="bg-gradient-to-br from-[#12161f] via-[#0e121a] to-[#12161f] border border-[#C5A880]/30 rounded-3xl p-6 sm:p-12 shadow-2xl overflow-hidden relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A880]/15 border border-[#C5A880]/30 text-xs font-semibold text-[#d4bc96]">
                 <Sun className="w-3.5 h-3.5 text-[#C5A880]" />
-                <span>Rooftop Lounge &amp; Terrace</span>
+                <span>Rooftop Lounge &amp; Bar</span>
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
-                Rooftop Bar &amp; Lounge (7th Floor)
+                Rooftop Lounge &amp; Bar
               </h2>
 
               <p className="text-sm text-stone-300 leading-relaxed">
-                Located on the 7th floor, enjoy our rooftop bar and lounge with elevated views over the local airport corridor. Relax with cool evening breezes, refreshing drinks, and a calm, welcoming atmosphere.
+                Soft drinks, wines, and beverages in a relaxed rooftop setting overlooking the local airport and Ikeja train station area.
               </p>
 
               <div className="space-y-2 pt-1 text-xs text-stone-300">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
-                  <span>Views overlooking the local airport</span>
+                  <span>Views toward the local airport &amp; Ikeja train station</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
-                  <span>Chilled beverages, cocktails, and light bites</span>
+                  <span>Soft drinks, wines, and beverages</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
-                  <span>Relaxing 7th-floor open-air terrace seating</span>
+                  <span>Open-air rooftop terrace seating</span>
                 </div>
               </div>
 
@@ -267,12 +270,49 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-              <Image
-                src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80"
-                alt="Rooftop bar and lounge on 7th floor overlooking local airport"
+              <HotelImage
+                src={HOTEL_IMAGES.rooftop}
+                alt="Rooftop Lounge and Bar overlooking the local airport and Ikeja train station area"
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-700"
               />
+            </div>
+          </div>
+        </div>
+
+        {/* Conference Centre Card */}
+        <div className="bg-[#12161f]/85 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-xl overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+              <HotelImage
+                src={HOTEL_IMAGES.conference}
+                alt="Conference Centre accommodating up to 25 guests"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A880]/15 border border-[#C5A880]/30 text-xs font-semibold text-[#d4bc96]">
+                <Building2 className="w-3.5 h-3.5 text-[#C5A880]" />
+                <span>Up to 25 Guests</span>
+              </div>
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+                Conference Centre
+              </h3>
+              <p className="text-sm text-stone-300 leading-relaxed">
+                Equipped meeting and event space accommodating up to 25 guests, convenient for business briefings and team sessions right off Medical Road in Ikeja.
+              </p>
+              <div className="pt-1">
+                <a
+                  href={getWhatsAppLink("Hello Ikeja Airport View Hotel & Apartments, I would like to inquire about booking the Conference Centre (up to 25 guests).")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-[#d4bc96] border border-[#C5A880]/30 font-semibold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-colors"
+                >
+                  <span>Inquire About Conference Bookings</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -357,7 +397,7 @@ export default function HomePage() {
                 {HOTEL_INFO.address}
               </p>
               <p className="text-xs text-stone-400 leading-relaxed">
-                Conveniently located off Medical Road, our apartment hotel offers quick connections to the airport, Allen Avenue, Awolowo Way, and Ikeja GRA.
+                {HOTEL_INFO.proximityNote}
               </p>
 
               <div className="pt-2 space-y-2 text-xs">
@@ -371,6 +411,12 @@ export default function HomePage() {
                   <MessageSquare className="w-4 h-4" />
                   <a href={getWhatsAppLink("Hello, I need directions to Ikeja Airport View.")} target="_blank" rel="noopener noreferrer" className="hover:underline">
                     WhatsApp Directions: +{HOTEL_INFO.whatsapp}
+                  </a>
+                </div>
+                <div className="flex items-center gap-2 text-[#d4bc96]">
+                  <Sparkles className="w-4 h-4 text-[#C5A880]" />
+                  <a href={HOTEL_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    Instagram: {HOTEL_INFO.instagram}
                   </a>
                 </div>
               </div>

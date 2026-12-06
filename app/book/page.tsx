@@ -2,16 +2,16 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Image from "next/image";
-import { 
-  Calendar, 
-  Users, 
-  Plane, 
-  ShieldCheck, 
-  Zap, 
-  CheckCircle2, 
-  AlertCircle, 
-  Loader2, 
+import HotelImage from "@/components/HotelImage";
+import {
+  Calendar,
+  Users,
+  Plane,
+  ShieldCheck,
+  Zap,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
   ArrowRight,
   Sparkles,
   Phone,
@@ -62,7 +62,8 @@ function BookContent() {
 
   const selectedRoom = ROOMS_DATA.find((r) => r.id === selectedRoomId) || ROOMS_DATA[0];
   const totalNights = calculateNights(checkInDate, checkOutDate);
-  const totalRoomAmount = selectedRoom.pricePerNight * totalNights;
+  const hasFixedRate = selectedRoom.pricePerNight !== null;
+  const totalRoomAmount = (selectedRoom.pricePerNight ?? 0) * totalNights;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -209,15 +210,14 @@ function BookContent() {
                   <div
                     key={room.id}
                     onClick={() => setSelectedRoomId(room.id)}
-                    className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
-                      isSelected
+                    className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${isSelected
                         ? "bg-[#1a202c] border-[#C5A880] ring-1 ring-[#C5A880] shadow-md"
                         : "bg-[#0e121a]/80 border-white/10 hover:border-white/20"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center gap-4">
                       <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 bg-[#0e121a]">
-                        <Image
+                        <HotelImage
                           src={room.featuredImage}
                           alt={room.name}
                           fill
@@ -236,16 +236,18 @@ function BookContent() {
                           )}
                         </div>
                         <p className="text-xs text-stone-400">
-                          {room.bedType} • {room.sizeSqM} m² • Max {room.capacity.adults} Guests
+                          {room.capacityLabel || `${room.bedType} • ${room.sizeSqM} m² • Max ${room.capacity.adults} Guests`}
                         </p>
                       </div>
                     </div>
 
                     <div className="sm:text-right shrink-0">
                       <div className="text-xs sm:text-sm font-bold text-[#d4bc96] font-serif">
-                        Rate on request
+                        {room.pricePerNight !== null ? formatNaira(room.pricePerNight) : "Rate on request"}
                       </div>
-                      <div className="text-[10px] text-stone-400">Sample: {formatNaira(room.pricePerNight)} / night</div>
+                      <div className="text-[10px] text-stone-400">
+                        {room.pricePerNight !== null ? "/ night" : "Contact front desk"}
+                      </div>
                     </div>
                   </div>
                 );
@@ -380,7 +382,9 @@ function BookContent() {
               <div className="text-xs text-stone-400">Selected Room / Suite</div>
               <div className="text-base font-bold text-white">{selectedRoom.name}</div>
               <div className="text-xs text-[#d4bc96]">
-                Rate on request • {totalNights} Night{totalNights > 1 ? "s" : ""} (Sample: {formatNaira(totalRoomAmount)})
+                {hasFixedRate
+                  ? `${formatNaira(selectedRoom.pricePerNight!)} × ${totalNights} Night${totalNights > 1 ? "s" : ""}`
+                  : `Rate on request • ${totalNights} Night${totalNights > 1 ? "s" : ""}`}
               </div>
             </div>
 
@@ -388,7 +392,9 @@ function BookContent() {
             <div className="space-y-2 pt-4 border-t border-white/10 text-xs text-stone-300">
               <div className="flex justify-between">
                 <span>Room Charges ({totalNights} night{totalNights > 1 ? "s" : ""})</span>
-                <span className="font-semibold text-white">Rate on request</span>
+                <span className="font-semibold text-white">
+                  {hasFixedRate ? formatNaira(totalRoomAmount) : "Rate on request"}
+                </span>
               </div>
               <div className="flex justify-between text-emerald-400">
                 <span>24-Hour Power Supply &amp; Free Wi-Fi</span>
@@ -403,13 +409,15 @@ function BookContent() {
             {/* Total Estimated Price */}
             <div className="pt-4 border-t border-white/10 space-y-1">
               <div className="flex items-baseline justify-between">
-                <span className="text-sm font-semibold text-stone-200">Rate Status</span>
+                <span className="text-sm font-semibold text-stone-200">
+                  {hasFixedRate ? "Total Estimate" : "Rate Status"}
+                </span>
                 <span className="font-serif text-lg font-bold text-[#d4bc96]">
-                  Rate on request
+                  {hasFixedRate ? formatNaira(totalRoomAmount) : "Rate on request"}
                 </span>
               </div>
               <div className="text-[11px] text-stone-400 text-right">
-                Sample total: {formatNaira(totalRoomAmount)} (to be confirmed)
+                {selectedRoom.capacityLabel || `${selectedRoom.capacity.adults} Guests`}
               </div>
             </div>
 

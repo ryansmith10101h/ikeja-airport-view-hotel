@@ -1,42 +1,43 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { Camera, Sparkles, Building2 } from "lucide-react";
+import HotelImage from "@/components/HotelImage";
+import { HOTEL_IMAGES } from "@/lib/hotelMedia";
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
   const galleryItems = [
     {
-      title: "Standard Room - Queen Bed & Workstation",
+      title: "Standard Room - Double Bed & Workstation",
       category: "Rooms & Suites",
-      src: "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80",
+      src: HOTEL_IMAGES.bedroom,
     },
     {
-      title: "Deluxe King Bedroom with Armchair Salon",
+      title: "Dulux Room",
       category: "Rooms & Suites",
-      src: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+      src: HOTEL_IMAGES.duluxRoom,
     },
     {
       title: "Airport View Room - Aviation Corridor Vista",
       category: "Rooms & Suites",
-      src: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+      src: HOTEL_IMAGES.airportViewRoom,
     },
     {
-      title: "Executive Serviced Apartment Private Lounge",
+      title: "Apartment - Private Living & Kitchenette",
       category: "Rooms & Suites",
-      src: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80",
+      src: HOTEL_IMAGES.apartment,
     },
     {
-      title: "Serviced Apartment Kitchenette & Dining Area",
-      category: "Rooms & Suites",
-      src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+      title: "Conference Centre (Up to 25 Guests)",
+      category: "Facilities",
+      src: HOTEL_IMAGES.conference,
     },
     {
-      title: "Rooftop Bar & Lounge (7th Floor) with Airport Views",
+      title: "Rooftop Lounge & Bar",
       category: "Dining & Rooftop",
-      src: "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=1200&q=80",
+      src: HOTEL_IMAGES.rooftop,
     },
     {
       title: "Authentic Smoked Party Jollof & Grilled Chicken",
@@ -51,17 +52,17 @@ export default function GalleryPage() {
     {
       title: "24-Hour Front Desk & Lobby Area",
       category: "Facilities",
-      src: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=1200&q=80",
+      src: HOTEL_IMAGES.lobby,
     },
     {
-      title: "Clean Marble En-Suite Bathroom with Hot Rain Shower",
-      category: "Rooms & Suites",
-      src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80",
-    },
-    {
-      title: "Hotel Building & Reception Grounds",
+      title: "Airport Proximity View",
       category: "Facilities",
-      src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+      src: HOTEL_IMAGES.airportView,
+    },
+    {
+      title: "Hotel Building & Exterior",
+      category: "Facilities",
+      src: HOTEL_IMAGES.exterior,
     },
     {
       title: "Signature Chapman & Tropical Mocktails",
@@ -99,11 +100,10 @@ export default function GalleryPage() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                activeCategory === cat
+              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${activeCategory === cat
                   ? "bg-gradient-to-r from-[#C5A880] to-[#b39164] text-[#12161f] shadow-glow font-bold scale-105"
                   : "bg-[#12161f] text-stone-300 hover:text-white hover:bg-[#1a202c] border border-white/10"
-              }`}
+                }`}
             >
               {cat}
             </button>
@@ -119,7 +119,7 @@ export default function GalleryPage() {
               key={index}
               className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#0e121a] border border-white/10 shadow-xl"
             >
-              <Image
+              <HotelImage
                 src={item.src}
                 alt={item.title}
                 fill
@@ -127,7 +127,7 @@ export default function GalleryPage() {
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14]/90 via-[#0b0e14]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5" />
-              
+
               <div className="absolute bottom-4 left-4 right-4 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
                 <span className="text-[10px] uppercase font-bold text-[#d4bc96] tracking-wider">
                   {item.category}

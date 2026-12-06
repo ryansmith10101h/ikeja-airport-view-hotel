@@ -104,14 +104,36 @@ export default function ContactPage() {
               </a>
             </div>
 
-            {/* Email Addresses */}
+            {/* Email & Social */}
             <div className="p-6 rounded-2xl bg-[#12161f]/80 border border-white/10 space-y-2 text-xs shadow-lg">
               <div className="flex items-center gap-2 text-[#C5A880] font-bold text-sm">
                 <Mail className="w-4 h-4" />
-                <span>Email Enquiries</span>
+                <span>Email &amp; Social</span>
               </div>
-              <div className="text-stone-300 space-y-1">
-                <div>Email: <a href="mailto:ikejaairportview@gmail.com" className="text-white underline">ikejaairportview@gmail.com</a></div>
+              <div className="text-stone-300 space-y-1.5">
+                <div>Email: <a href={`mailto:${HOTEL_INFO.email}`} className="text-white underline">{HOTEL_INFO.email}</a></div>
+                <div>
+                  Instagram:{" "}
+                  <a
+                    href={HOTEL_INFO.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#d4bc96] underline"
+                  >
+                    {HOTEL_INFO.instagram}
+                  </a>
+                </div>
+                <div>
+                  Website:{" "}
+                  <a
+                    href={HOTEL_INFO.legacySiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-stone-200 underline"
+                  >
+                    ikejaairportviewapartment.com
+                  </a>
+                </div>
               </div>
             </div>
           </div>

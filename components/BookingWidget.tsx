@@ -102,10 +102,10 @@ export default function BookingWidget() {
             className="w-full bg-[#1a202c] border border-white/15 focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880] rounded-xl py-2.5 px-3.5 text-xs sm:text-sm text-white transition-all outline-none appearance-none"
           >
             <option value="all" className="bg-[#12161f]">All Rooms &amp; Apartments</option>
+            <option value="Apartment" className="bg-[#12161f]">Apartment (₦95,000)</option>
+            <option value="Airport View" className="bg-[#12161f]">Airport View Room (₦85,000)</option>
+            <option value="Dulux" className="bg-[#12161f]">Dulux Room (₦70,000)</option>
             <option value="Standard" className="bg-[#12161f]">Standard Room</option>
-            <option value="Deluxe" className="bg-[#12161f]">Deluxe Room</option>
-            <option value="Airport View" className="bg-[#12161f]">Airport View Room</option>
-            <option value="Apartment" className="bg-[#12161f]">Serviced Apartment / Loft</option>
           </select>
         </div>
 

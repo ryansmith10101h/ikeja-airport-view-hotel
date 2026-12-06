@@ -443,7 +443,7 @@ export default function AdminDashboardPage() {
                     <p className="text-xs text-stone-400">{room.category} • {room.bedType} • {room.sizeSqM} m²</p>
                   </div>
                   <span className="text-sm font-serif font-bold text-[#d4bc96]">
-                    {formatNaira(room.pricePerNight)}
+                    {room.pricePerNight !== null ? formatNaira(room.pricePerNight) : "Rate on request"}
                   </span>
                 </div>
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
+import HotelImage from "@/components/HotelImage";
 import { Metadata } from "next";
 import {
   Users,
@@ -101,7 +101,7 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
             {/* Gallery Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2 relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#0e121a] border border-white/10 shadow-lg">
-                <Image
+                <HotelImage
                   src={room.featuredImage}
                   alt={room.name}
                   fill
@@ -112,7 +112,7 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
               </div>
               {room.images.slice(1, 3).map((img, i) => (
                 <div key={i} className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#0e121a] border border-white/10">
-                  <Image
+                  <HotelImage
                     src={img}
                     alt={`${room.name} photo ${i + 2}`}
                     fill
@@ -190,12 +190,21 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
               <div className="space-y-1 pb-4 border-b border-white/10">
                 <div className="text-xs text-stone-400">Nightly Rate</div>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-2xl sm:text-3xl font-bold text-[#d4bc96]">
-                    Rate on request
-                  </span>
+                  {room.pricePerNight !== null ? (
+                    <>
+                      <span className="font-serif text-2xl sm:text-3xl font-bold text-[#d4bc96]">
+                        {formatNaira(room.pricePerNight)}
+                      </span>
+                      <span className="text-xs text-stone-400">/ night</span>
+                    </>
+                  ) : (
+                    <span className="font-serif text-2xl sm:text-3xl font-bold text-[#d4bc96]">
+                      Rate on request
+                    </span>
+                  )}
                 </div>
                 <div className="text-xs text-stone-400">
-                  Sample rate: {formatNaira(room.pricePerNight)} / night
+                  {room.capacityLabel || `${room.capacity.adults} Guests`}
                 </div>
               </div>
 
@@ -271,7 +280,7 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
             >
               <div className="space-y-2">
                 <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#0e121a]">
-                  <Image
+                  <HotelImage
                     src={otherRoom.featuredImage}
                     alt={otherRoom.name}
                     fill
@@ -289,10 +298,10 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
               <div className="pt-3 border-t border-white/10 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-[#d4bc96] font-serif">
-                    Rate on request
+                    {otherRoom.pricePerNight !== null ? `${formatNaira(otherRoom.pricePerNight)} / night` : "Rate on request"}
                   </div>
                   <div className="text-[10px] text-stone-400">
-                    Sample: {formatNaira(otherRoom.pricePerNight)}
+                    {otherRoom.capacityLabel || `${otherRoom.capacity.adults} Guests`}
                   </div>
                 </div>
                 <Link

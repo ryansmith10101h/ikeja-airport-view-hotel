@@ -4,13 +4,14 @@ export interface Room {
   name: string;
   tagline: string;
   description: string;
-  pricePerNight: number; // in Naira (NGN)
+  pricePerNight: number | null; // in Naira (NGN); null when rate is on request
   priceUsd: number;
   originalPrice?: number;
   capacity: {
     adults: number;
     children: number;
   };
+  capacityLabel?: string;
   bedType: string;
   sizeSqM: number;
   images: string[];
@@ -21,6 +22,14 @@ export interface Room {
   isFeatured?: boolean;
   category: 'Standard' | 'Deluxe' | 'Executive' | 'Suite' | 'Apartment' | 'Transit';
   airportView: boolean;
+}
+
+export interface HotelSpace {
+  id: string;
+  title: string;
+  capacityLabel?: string;
+  description: string;
+  image: string;
 }
 
 export interface Booking {

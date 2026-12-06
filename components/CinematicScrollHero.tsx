@@ -16,6 +16,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, MapPin } from "lucide-react";
 import { useSmoothScroll } from "./SmoothScrollProvider";
+import { HOTEL_IMAGES, loadHotelTextureWithFallback } from "@/lib/hotelMedia";
+import { HOTEL_INFO } from "@/lib/data/hotel-data";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,7 +37,7 @@ const SCENE_CHAPTERS: SceneChapter[] = [
     tag: "01 / EXTERIOR & ENTRANCE",
     title: "Hotel Arrival",
     description:
-      "Approaching Ikeja Airport View Hotel with warm architectural lighting, glass facades, and a welcoming entrance.",
+      "Approaching Ikeja Airport View Hotel & Apartments on 6 Olaide Tomori Street, Ikeja, with warm architectural lighting and a welcoming entrance.",
     start: 0.015,
     end: 0.14,
   },
@@ -44,34 +46,34 @@ const SCENE_CHAPTERS: SceneChapter[] = [
     tag: "02 / RECEPTION & LOBBY",
     title: "Reception & Lobby",
     description:
-      "Stepping from the entrance into a calm, warm hospitality lobby with reception desk, stone finishes, and lounge seating.",
+      "Stepping from the entrance into our 24-hour reception and calm hospitality lobby near Computer Village and Ikeja Train Station.",
     start: 0.15,
     end: 0.28,
   },
   {
     id: "suite",
     tag: "03 / EXECUTIVE SUITE",
-    title: "Executive Suite",
+    title: "Apartments & Suites",
     description:
-      "Moving through the spacious executive suite with warm wood tones, seating area, and thoughtful interior lighting.",
+      "Moving through our spacious Apartment (2 Guests • 1 Bed • 2 Bath) with warm wood tones, seating area, and thoughtful interior lighting.",
     start: 0.29,
     end: 0.43,
   },
   {
     id: "bedroom",
     tag: "04 / BEDROOM",
-    title: "Bedroom Sanctuary",
+    title: "Guest Rooms",
     description:
-      "Transitioning into a quiet guest bedroom layered with soft linens, bedside lighting, and refined finishes.",
+      "Transitioning into our Airport View, Dulux, and Standard rooms layered with soft linens, bedside lighting, and 24-hour power supply.",
     start: 0.44,
     end: 0.57,
   },
   {
     id: "balcony",
     tag: "05 / BALCONY",
-    title: "The Balcony View",
+    title: "Rooftop & Balcony View",
     description:
-      "Stepping out from the bedroom onto the balcony as the horizon opens toward the nearby airport.",
+      "Stepping out onto the terrace and Rooftop Lounge & Bar, opening toward the local airport and Ikeja train station area.",
     start: 0.58,
     end: 0.72,
   },
@@ -80,7 +82,7 @@ const SCENE_CHAPTERS: SceneChapter[] = [
     tag: "06 / AIRPORT VIEW",
     title: "Overlooking the Airport",
     description:
-      "From the balcony vantage point, the camera turns outward toward the airport grounds and active runway corridor.",
+      "Approx. 1 km from the Local Airport and 3 km from Murtala Muhammed International Airport, looking outward toward the runway corridor.",
     start: 0.73,
     end: 0.85,
   },
@@ -89,7 +91,7 @@ const SCENE_CHAPTERS: SceneChapter[] = [
     tag: "07 / RUNWAY & TAKE-OFF",
     title: "Aircraft Take-Off",
     description:
-      "Experience the closeness of the airport as an aircraft accelerates along the runway and lifts into the sky.",
+      "Experience the closeness of Lagos aviation as an aircraft accelerates along the runway and lifts into the dusk sky.",
     start: 0.86,
     end: 1.0,
     showCta: true,
@@ -99,6 +101,79 @@ const SCENE_CHAPTERS: SceneChapter[] = [
 /* -------------------------------------------------------------------------- */
 /* Procedural Surface Textures (CanvasTexture)                                */
 /* -------------------------------------------------------------------------- */
+
+function createHorizonCanvas(): HTMLCanvasElement | null {
+  if (typeof document === "undefined") return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const grad = ctx.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, "#0b101b");
+  grad.addColorStop(0.55, "#1f2433");
+  grad.addColorStop(0.85, "#593b25");
+  grad.addColorStop(1, "#181310");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1024, 512);
+  return canvas;
+}
+
+function createFacadeCanvas(): HTMLCanvasElement | null {
+  if (typeof document === "undefined") return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.fillStyle = "#221d1a";
+  ctx.fillRect(0, 0, 512, 512);
+
+  const cols = 4;
+  const rows = 6;
+  const cellW = 512 / cols;
+  const cellH = 512 / rows;
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const lit = (r + c * 2) % 3 !== 0;
+      ctx.fillStyle = lit ? "rgba(251, 191, 36, 0.48)" : "rgba(38, 46, 62, 0.75)";
+      ctx.fillRect(c * cellW + 12, r * cellH + 10, cellW - 24, cellH - 20);
+      ctx.strokeStyle = "rgba(197, 168, 128, 0.38)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(c * cellW + 12, r * cellH + 10, cellW - 24, cellH - 20);
+    }
+  }
+  return canvas;
+}
+
+function createLobbyCanvas(): HTMLCanvasElement | null {
+  if (typeof document === "undefined") return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.fillStyle = "#2e241d";
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.fillStyle = "rgba(212, 188, 150, 0.16)";
+  ctx.fillRect(24, 24, 464, 464);
+  return canvas;
+}
+
+function createWoodCanvas(): HTMLCanvasElement | null {
+  if (typeof document === "undefined") return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.fillStyle = "#563b28";
+  ctx.fillRect(0, 0, 512, 512);
+  return canvas;
+}
 
 function createStoneFloorTexture(): THREE.CanvasTexture | null {
   if (typeof document === "undefined") return null;
@@ -451,13 +526,46 @@ function HotelWalkthroughWorld({
   }, []);
 
   const textures = useMemo(() => {
+    const stoneFloor = createStoneFloorTexture();
+    const woodFloor = createWoodTexture();
+    const facadeGlass = createFacadeTexture();
+    const fabric = createFabricTexture();
+    const runwayTex = createRunwayTexture();
+    const mist = createSoftMistTexture();
+
+    const exteriorPhoto = loadHotelTextureWithFallback(
+      HOTEL_IMAGES.exterior,
+      createFacadeCanvas
+    );
+    const lobbyPhoto = loadHotelTextureWithFallback(
+      HOTEL_IMAGES.lobby,
+      createLobbyCanvas
+    );
+    const apartmentPhoto = loadHotelTextureWithFallback(
+      HOTEL_IMAGES.apartment,
+      createWoodCanvas
+    );
+    const rooftopPhoto = loadHotelTextureWithFallback(
+      HOTEL_IMAGES.rooftop,
+      createHorizonCanvas
+    );
+    const airportViewPhoto = loadHotelTextureWithFallback(
+      HOTEL_IMAGES.airportView,
+      createHorizonCanvas
+    );
+
     return {
-      stoneFloor: createStoneFloorTexture(),
-      woodFloor: createWoodTexture(),
-      facadeGlass: createFacadeTexture(),
-      fabric: createFabricTexture(),
-      runwayTex: createRunwayTexture(),
-      mist: createSoftMistTexture(),
+      stoneFloor,
+      woodFloor,
+      facadeGlass,
+      fabric,
+      runwayTex,
+      mist,
+      exteriorPhoto,
+      lobbyPhoto,
+      apartmentPhoto,
+      rooftopPhoto,
+      airportViewPhoto,
     };
   }, []);
 
@@ -469,6 +577,11 @@ function HotelWalkthroughWorld({
       textures.fabric?.dispose();
       textures.runwayTex?.dispose();
       textures.mist?.dispose();
+      textures.exteriorPhoto.dispose();
+      textures.lobbyPhoto.dispose();
+      textures.apartmentPhoto.dispose();
+      textures.rooftopPhoto.dispose();
+      textures.airportViewPhoto.dispose();
     };
   }, [textures]);
 
@@ -623,13 +736,13 @@ function HotelWalkthroughWorld({
             metalness={0.45}
           />
         </mesh>
-        {/* Upper Bridge Crown */}
+        {/* Upper Bridge Crown (uses /images/hotel/exterior.jpg when available) */}
         <mesh position={[0, 4.6, 0]} castShadow>
           <boxGeometry args={[15.4, 2.2, 1.8]} />
           <meshStandardMaterial
-            map={textures.facadeGlass}
+            map={textures.exteriorPhoto}
             roughness={0.35}
-            metalness={0.5}
+            metalness={0.45}
           />
         </mesh>
         {/* Champagne Bronze Entrance Canopy */}
@@ -698,10 +811,10 @@ function HotelWalkthroughWorld({
             emissiveIntensity={1.5}
           />
         </mesh>
-        {/* Back Feature Wall */}
+        {/* Back Feature Wall (uses /images/hotel/lobby.jpg when available) */}
         <mesh position={[2.8, 1.8, 0]} receiveShadow>
           <boxGeometry args={[0.25, 5.2, 5.2]} />
-          <meshStandardMaterial color="#2e241d" roughness={0.45} />
+          <meshStandardMaterial map={textures.lobbyPhoto} roughness={0.45} />
         </mesh>
       </group>
 
@@ -767,7 +880,7 @@ function HotelWalkthroughWorld({
         </mesh>
         <mesh position={[2.6, 1.8, 0]}>
           <boxGeometry args={[0.12, 1.6, 2.8]} />
-          <meshStandardMaterial color="#151922" roughness={0.2} metalness={0.6} />
+          <meshStandardMaterial map={textures.apartmentPhoto} roughness={0.25} metalness={0.35} />
         </mesh>
       </group>
 
@@ -847,7 +960,7 @@ function HotelWalkthroughWorld({
         </mesh>
         <mesh position={[5.4, 1.7, 0]} castShadow>
           <boxGeometry args={[2.6, 5.6, 0.45]} />
-          <meshStandardMaterial color="#2a2420" roughness={0.6} />
+          <meshStandardMaterial map={textures.rooftopPhoto} roughness={0.55} />
         </mesh>
         {/* Glass Balcony Railing & Champagne Handrail */}
         <mesh position={[0, -0.15, 0]}>
@@ -917,7 +1030,11 @@ function HotelWalkthroughWorld({
         </React.Fragment>
       ))}
 
-      {/* Dusk Horizon Glow Band */}
+      {/* Dusk Horizon Glow Band & Airport View Backdrop */}
+      <mesh position={[0, 6.5, -94]}>
+        <planeGeometry args={[92, 28]} />
+        <meshBasicMaterial map={textures.airportViewPhoto} transparent opacity={0.32} />
+      </mesh>
       <mesh position={[0, 2.2, -92]}>
         <planeGeometry args={[80, 7]} />
         <meshBasicMaterial color="#d49b54" transparent opacity={0.22} />
@@ -1127,13 +1244,13 @@ export default function CinematicScrollHero() {
         >
           <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-300/35 bg-black/40 px-4 py-1.5 text-[11px] uppercase tracking-[0.25em] text-amber-200/90 backdrop-blur-sm">
             <MapPin className="h-3.5 w-3.5 text-[#C5A880]" />
-            <span>6 Olaide Tomori Street • Ikeja, Lagos</span>
+            <span>{HOTEL_INFO.address}</span>
           </span>
           <h1 className="font-serif text-4xl font-semibold uppercase tracking-[0.18em] text-white drop-shadow-xl sm:text-6xl md:text-7xl">
             IKEJA AIRPORT VIEW
           </h1>
           <p className="mt-4 text-xs uppercase tracking-[0.28em] text-amber-100/80 md:text-sm">
-            From Hotel Sanctuary To Airport Horizon
+            Hotel &amp; Apartments • {HOTEL_INFO.instagram}
           </p>
         </div>
 

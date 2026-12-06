@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Users, Maximize2, Bed, Plane, ArrowRight, Building2 } from "lucide-react";
+import { Users, Maximize2, Bed, Plane, ArrowRight } from "lucide-react";
+import HotelImage from "@/components/HotelImage";
 import { Room } from "@/lib/types";
 import { formatNaira } from "@/lib/utils";
 
@@ -15,7 +15,7 @@ export default function RoomCard({ room, priority = false }: RoomCardProps) {
     <div className="group bg-[#12161f]/80 rounded-2xl overflow-hidden border border-white/10 hover:border-[#C5A880]/50 transition-all duration-300 shadow-xl flex flex-col h-full">
       {/* Image Container */}
       <div className="relative aspect-[16/10] overflow-hidden bg-[#0e121a]">
-        <Image
+        <HotelImage
           src={room.featuredImage}
           alt={room.name}
           fill
@@ -50,7 +50,7 @@ export default function RoomCard({ room, priority = false }: RoomCardProps) {
           <div className="flex items-center gap-3 bg-[#0e121a]/85 backdrop-blur-md px-3 py-1 rounded-lg border border-white/10">
             <span className="flex items-center gap-1">
               <Users className="w-3.5 h-3.5 text-[#C5A880]" />
-              <span>{room.capacity.adults} Guests</span>
+              <span>{room.capacityLabel || `${room.capacity.adults} Guests`}</span>
             </span>
             <span className="w-1 h-1 rounded-full bg-stone-500" />
             <span className="flex items-center gap-1">
@@ -96,14 +96,20 @@ export default function RoomCard({ room, priority = false }: RoomCardProps) {
         <div className="pt-4 border-t border-white/10 flex items-end justify-between gap-3">
           <div>
             <div className="text-[11px] text-stone-400">Nightly Rate</div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-base sm:text-lg font-bold text-[#d4bc96] font-serif">
-                Rate on request
-              </span>
-            </div>
-            <div className="text-[10px] text-stone-400">
-              Sample rate: {formatNaira(room.pricePerNight)} / night
-            </div>
+            {room.pricePerNight !== null ? (
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-lg sm:text-xl font-bold text-[#d4bc96] font-serif">
+                  {formatNaira(room.pricePerNight)}
+                </span>
+                <span className="text-xs text-stone-400">/ night</span>
+              </div>
+            ) : (
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-base sm:text-lg font-bold text-[#d4bc96] font-serif">
+                  Rate on request
+                </span>
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-2">

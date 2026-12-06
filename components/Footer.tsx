@@ -37,7 +37,7 @@ export default function Footer() {
                   IKEJA AIRPORT VIEW
                 </span>
                 <span className="text-[10px] tracking-widest uppercase text-[#C5A880] font-semibold">
-                  Apartment Hotel • Ikeja, Lagos
+                  Hotel &amp; Apartments • Ikeja, Lagos
                 </span>
               </div>
             </Link>
@@ -74,23 +74,23 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/rooms/standard-room" className="hover:text-[#d4bc96] transition-colors">
-                  Standard Room
-                </Link>
-              </li>
-              <li>
-                <Link href="/rooms/deluxe-room" className="hover:text-[#d4bc96] transition-colors">
-                  Deluxe Room
+                <Link href="/rooms/serviced-apartment-suite" className="hover:text-[#d4bc96] transition-colors">
+                  Apartment (₦95,000)
                 </Link>
               </li>
               <li>
                 <Link href="/rooms/airport-view-room" className="hover:text-[#d4bc96] transition-colors">
-                  Airport View Room
+                  Airport View Room (₦85,000)
                 </Link>
               </li>
               <li>
-                <Link href="/rooms/serviced-apartment-suite" className="hover:text-[#d4bc96] transition-colors">
-                  Serviced Apartment / Loft
+                <Link href="/rooms/deluxe-room" className="hover:text-[#d4bc96] transition-colors">
+                  Dulux Room (₦70,000)
+                </Link>
+              </li>
+              <li>
+                <Link href="/rooms/standard-room" className="hover:text-[#d4bc96] transition-colors">
+                  Standard Room
                 </Link>
               </li>
             </ul>
@@ -153,6 +153,17 @@ export default function Footer() {
                 <Mail className="w-4 h-4 text-[#C5A880] shrink-0" />
                 <a href={`mailto:${HOTEL_INFO.email}`} className="hover:text-white transition-colors text-xs">
                   {HOTEL_INFO.email}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <ArrowUpRight className="w-4 h-4 text-[#C5A880] shrink-0" />
+                <a
+                  href={HOTEL_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors text-xs font-medium text-[#d4bc96]"
+                >
+                  Instagram: {HOTEL_INFO.instagram}
                 </a>
               </div>
               <div className="flex items-center gap-2.5 pt-1 text-xs text-stone-400">

@@ -29,86 +29,97 @@ const PHOTO_CHAPTERS: PhotoChapter[] = [
     tag: "01 / EXTERIOR & ENTRANCE",
     title: "Hotel Arrival",
     description:
-      "Ikeja Airport View Hotel & Apartments on 6 Olaide Tomori Street, Ikeja, Lagos — welcoming guests steps from Medical Road.",
+      "Welcome to Ikeja Airport View Hotel & Apartments at 6 Olaide Tomori Street, Ikeja, Lagos.",
     image: HOTEL_IMAGES.exterior,
-    alt: "Ikeja Airport View Hotel & Apartments exterior building",
+    alt: "Ikeja Airport View Hotel & Apartments exterior",
     start: 0.02,
-    end: 0.14,
+    end: 0.11,
   },
   {
     id: "lobby",
     tag: "02 / RECEPTION & LOBBY",
     title: "Reception & Lobby",
     description:
-      "Calm hospitality reception with 24-hour front desk support, close to Computer Village and Ikeja Train Station.",
+      "Step inside to our 24-hour front desk and welcoming lobby, minutes from Computer Village and Ikeja Train Station.",
     image: HOTEL_IMAGES.lobby,
     alt: "Ikeja Airport View Hotel reception and lobby",
-    start: 0.15,
-    end: 0.27,
+    start: 0.12,
+    end: 0.22,
   },
   {
     id: "apartment",
     tag: "03 / APARTMENT",
-    title: "Serviced Apartments",
+    title: "Serviced Apartment",
     description:
-      "Spacious Apartment (2 Guests • 1 Bed • 2 Bath — ₦95,000 / night) with private living area, kitchenette, and 24-hour power supply.",
+      "Spacious Apartment (2 Guests • 1 Bed • 2 Bath — ₦95,000 / night) with living area, kitchenette, and 24-hour power supply.",
     image: HOTEL_IMAGES.apartment,
-    alt: "Serviced Apartment interior at Ikeja Airport View Hotel",
-    start: 0.28,
-    end: 0.4,
+    alt: "Serviced Apartment at Ikeja Airport View Hotel",
+    start: 0.23,
+    end: 0.34,
   },
   {
     id: "airport-view-room",
     tag: "04 / AIRPORT VIEW ROOM",
     title: "Airport View Room",
     description:
-      "Comfortable Airport View Room (2 Guests • 1 Bed • 1 Bath — ₦85,000 / night) overlooking the Ikeja aviation corridor.",
+      "Airport View Room (2 Guests • 1 Bed • 1 Bath — ₦85,000 / night) overlooking the Ikeja aviation corridor.",
     image: HOTEL_IMAGES.airportViewRoom,
     alt: "Airport View Room at Ikeja Airport View Hotel",
-    start: 0.41,
-    end: 0.53,
+    start: 0.35,
+    end: 0.45,
   },
   {
-    id: "guest-rooms",
-    tag: "05 / DULUX & STANDARD ROOMS",
-    title: "Guest Bedrooms",
+    id: "dulux-room",
+    tag: "05 / DULUX ROOM",
+    title: "Dulux Room",
     description:
-      "Well-appointed Dulux Room (1 Guest • 1 Bath — ₦70,000 / night) and Standard Room (2 Guests • Double Bed • 1 Bath).",
+      "Executive Dulux Room (1 Guest • 1 Bath — ₦70,000 / night) tailored for solo business stays and transit comfort.",
     image: HOTEL_IMAGES.duluxRoom,
-    alt: "Dulux and Standard Guest Bedrooms at Ikeja Airport View Hotel",
-    start: 0.54,
-    end: 0.66,
+    alt: "Dulux Room at Ikeja Airport View Hotel",
+    start: 0.46,
+    end: 0.56,
+  },
+  {
+    id: "standard-room",
+    tag: "06 / STANDARD ROOM",
+    title: "Standard Room",
+    description:
+      "Comfortable Standard Room (2 Guests • Double Bed • 1 Bath) with air conditioning, free Wi-Fi, and 24-hour room service.",
+    image: HOTEL_IMAGES.bedroom,
+    alt: "Standard Room bedroom at Ikeja Airport View Hotel",
+    start: 0.57,
+    end: 0.67,
   },
   {
     id: "rooftop",
-    tag: "06 / ROOFTOP LOUNGE & BAR",
+    tag: "07 / ROOFTOP LOUNGE & BAR",
     title: "Rooftop Lounge & Bar",
     description:
       "Soft drinks, wines, and beverages in a relaxed rooftop setting overlooking the local airport and Ikeja train station area.",
     image: HOTEL_IMAGES.rooftop,
-    alt: "Rooftop Lounge and Bar overlooking local airport and Ikeja train station",
-    start: 0.67,
+    alt: "Rooftop Lounge and Bar at Ikeja Airport View Hotel",
+    start: 0.68,
     end: 0.78,
   },
   {
     id: "conference",
-    tag: "07 / CONFERENCE CENTRE",
+    tag: "08 / CONFERENCE CENTRE",
     title: "Conference Centre",
     description:
       "Equipped meeting and event space accommodating up to 25 guests in central Ikeja.",
     image: HOTEL_IMAGES.conference,
-    alt: "Conference Centre accommodating up to 25 guests",
+    alt: "Conference Centre at Ikeja Airport View Hotel",
     start: 0.79,
     end: 0.89,
   },
   {
     id: "airport-proximity",
-    tag: "08 / AIRPORT PROXIMITY",
+    tag: "09 / AIRPORT PROXIMITY",
     title: "Minutes From The Runway",
     description:
       "Approx. 1 km from the Local Airport and 3 km from Murtala Muhammed International Airport, with airport shuttle transfers on request.",
     image: HOTEL_IMAGES.airportView,
-    alt: "Airport proximity and runway view from Ikeja Airport View Hotel",
+    alt: "Airport view near Ikeja Airport View Hotel",
     start: 0.9,
     end: 1.0,
     showCta: true,
@@ -137,7 +148,7 @@ export default function CinematicScrollHero() {
           trigger: container,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.75,
+          scrub: 0.65,
           onUpdate: (self) => {
             if (progressBarRef.current) {
               progressBarRef.current.style.height = `${self.progress * 100}%`;
@@ -151,12 +162,12 @@ export default function CinematicScrollHero() {
         },
       });
 
-      // Opening Brand Lockup Fade Out
+      // Opening Brand Lockup fades out gently on initial scroll
       if (heroTitleRef.current) {
         tl.fromTo(
           heroTitleRef.current,
           { opacity: 1, y: 0 },
-          { opacity: 0, y: -32, duration: 0.08, ease: "power2.in" },
+          { opacity: 0, y: -28, duration: 0.06, ease: "power2.in" },
           0.02
         );
       }
@@ -165,12 +176,12 @@ export default function CinematicScrollHero() {
         tl.fromTo(
           scrollCueRef.current,
           { opacity: 1, y: 0 },
-          { opacity: 0, y: 12, duration: 0.06, ease: "power1.in" },
+          { opacity: 0, y: 12, duration: 0.05, ease: "power1.in" },
           0.015
         );
       }
 
-      // Crossfade Real Hotel Photography & Sync Narrative Captions
+      // Full-bleed crossfade walkthrough across real hotel photographs
       PHOTO_CHAPTERS.forEach((chapter, idx) => {
         const slideEl = slideRefs.current[idx];
         const textEl = chapterRefs.current[idx];
@@ -180,37 +191,38 @@ export default function CinematicScrollHero() {
             tl.fromTo(
               slideEl,
               { opacity: 1, scale: 1 },
-              { opacity: 1, scale: 1.05, duration: chapter.end, ease: "none" },
+              { opacity: 1, scale: 1.04, duration: chapter.end, ease: "none" },
               0
             );
           } else {
-            const transitionDuration = 0.05;
-            const span = Math.max(0.06, chapter.end - chapter.start);
+            const fadeInDur = 0.04;
+            const holdStart = chapter.start - 0.015;
+            const holdDur = Math.max(0.03, chapter.end - (holdStart + fadeInDur));
             tl.fromTo(
               slideEl,
-              { opacity: 0, scale: 1.07 },
+              { opacity: 0, scale: 1.06 },
               {
                 opacity: 1,
                 scale: 1.02,
-                duration: transitionDuration,
+                duration: fadeInDur,
                 ease: "power2.out",
               },
-              Math.max(0, chapter.start - 0.02)
+              Math.max(0, holdStart)
             ).to(
               slideEl,
-              { scale: 1.0, duration: span, ease: "none" },
-              chapter.start + transitionDuration - 0.02
+              { scale: 1.0, duration: holdDur, ease: "none" },
+              Math.max(0, holdStart) + fadeInDur
             );
           }
         }
 
         if (textEl) {
-          const fadeIn = 0.025;
-          const fadeOut = 0.025;
+          const fadeIn = 0.022;
+          const fadeOut = 0.022;
 
           tl.fromTo(
             textEl,
-            { opacity: 0, y: 24 },
+            { opacity: 0, y: 20 },
             { opacity: 1, y: 0, duration: fadeIn, ease: "power2.out" },
             chapter.start
           );
@@ -218,7 +230,7 @@ export default function CinematicScrollHero() {
           if (!chapter.showCta) {
             tl.to(
               textEl,
-              { opacity: 0, y: -18, duration: fadeOut, ease: "power2.in" },
+              { opacity: 0, y: -16, duration: fadeOut, ease: "power2.in" },
               chapter.end - fadeOut
             );
           }
@@ -236,11 +248,11 @@ export default function CinematicScrollHero() {
   return (
     <section
       ref={containerRef}
-      aria-label="Ikeja Airport View Hotel Photo Showcase"
-      className="relative h-[850vh] w-full bg-[#0b0e14] text-white"
+      aria-label="Ikeja Airport View Hotel Real Photo Showcase"
+      className="relative h-[900vh] w-full bg-[#0b0e14] text-white"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* Stacked Full-Bleed Real Hotel Photography Layers */}
+        {/* Full-Bleed Real Hotel Photography (Exterior -> Lobby -> Apartments -> Rooms -> Rooftop -> Conference -> Airport) */}
         {PHOTO_CHAPTERS.map((chapter, index) => (
           <div
             key={chapter.id}
@@ -261,11 +273,11 @@ export default function CinematicScrollHero() {
           </div>
         ))}
 
-        {/* Cinematic Gradient Overlays for Editorial Legibility */}
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#0b0e14]/90 via-[#0b0e14]/25 to-[#0b0e14]/50" />
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#0b0e14]/75 via-[#0b0e14]/20 to-transparent" />
+        {/* Clean Subtle Legibility Vignette (keeps exterior bright & unobstructed) */}
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#0b0e14]/85 via-transparent to-[#0b0e14]/35" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#0b0e14]/65 via-transparent to-transparent" />
 
-        {/* Opening Brand Lockup */}
+        {/* Opening Brand Lockup over Exterior */}
         <div
           ref={heroTitleRef}
           className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
@@ -287,7 +299,7 @@ export default function CinematicScrollHero() {
           ref={scrollCueRef}
           className="pointer-events-none absolute bottom-10 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 text-center"
         >
-          <span className="text-[10px] uppercase tracking-[0.35em] text-stone-200/85">
+          <span className="text-[10px] uppercase tracking-[0.35em] text-stone-200/90">
             Scroll to Explore
           </span>
           <div className="h-8 w-[1px] bg-gradient-to-b from-[#d4bc96] to-transparent" />
